@@ -7,16 +7,16 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1.5 试玩工具与体验
 - **当前阶段：** EXECUTE
-- **当前任务：** T05 B2 新生人口分配（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest/T05-new-people-assignment.md`
-- **最近一次核对：** 2026-12-12，main = `f419274`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=60 failed=0` + `ALL TESTS PASSED`；平衡种子 1–5 = 260/253/293/254/288；试玩 Q3=22
+- **当前任务：** T06 B3 日志面板背景（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest/T06-log-panel-background.md`
+- **最近一次核对：** 2026-12-12，main = `572246a`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=61 failed=0` + `ALL TESTS PASSED`；试玩种子 1–2 → 8 records, 0 violations
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
 | M1 MVP | ✅（负责人） | ✅ 已验证 | ✅ 11/11 | — 由 M1.5 的工具补测 | — | ✅ 完成 |
-| M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | 🔄 4/9 | ⬜ | 0/2 | 🔄 进行中 |
+| M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | 🔄 5/9 | ⬜ | 0/2 | 🔄 进行中 |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M4 工业到信息时代 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1.5 / T05 B2 新生人口分配 | ✅ 完成，审查通过（含 L2 修复） | 9a0a4d8（首次）/ acb7387（修复）/ 578e255 + 1e4ca84（合并）/ 572246a（README） | 61 | 审查发现 core 硬编码 FOOD_JOBS（§5.6）；调试者改为数据推导并记录 docs/blocked/T05.md |
 | 2026-12-12 | M1.5 / T04 Q3 数据校准 + job_capacity_bonus | ✅ 完成，审查通过 | 2ebe9a8（任务）/ b32a7e3（合并）/ f419274（mark done） | 60 | Q3=22；平衡种子 260/253/293/254/288 |
 | 2026-12-12 | M1.5 / T03 自动试玩工具与报告 | ✅ 完成，审查通过 | 56eae42（任务）/ 0d7223e（合并）/ 26941a8（mark done） | 58 | 一处必要偏离：STRATEGIES 加 Array[String] 类型 |
 | 2026-12-12 | M1.5 / T02 hoard 与 random 机器人 | ✅ 完成，审查通过 | c39d2fb（任务）/ 5b20f47（合并）/ 8aede23（mark done） | 56 | RandomBot 独立 RNG，确定性通过 |
@@ -46,7 +47,7 @@
 
 ## 升级记录（AUTONOMOUS.md §8）
 
-（无）
+- 2026-12-12 L2：T05 审查发现 `src/core/simulation.gd` 硬编码 `FOOD_JOBS`（§5.6）。调试者改为从 `data/jobs.json` 推导食物职业，记录 `docs/blocked/T05.md`，审查通过。
 
 ## 指标债务
 
