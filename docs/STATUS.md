@@ -7,15 +7,15 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1 MVP
 - **当前阶段：** EXECUTE
-- **当前任务：** T02（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T02-hex-math.md`
-- **最近一次核对：** 2026-12-12，main = `6c6e67c`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=2 failed=0` + `ALL TESTS PASSED`
+- **当前任务：** T03（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T03-game-data.md`
+- **最近一次核对：** 2026-12-12，main = `76ad2ad`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=7 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
-| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 1/11 | — 由 M1.5 的工具补测 | — | 🔄 |
+| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 2/11 | — 由 M1.5 的工具补测 | — | 🔄 |
 | M1.5 试玩工具与体验 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1 / T02 六边形坐标数学 HexMath | ✅ 完成，审查通过 | 48eb4ac（任务）/ e5db34d（合并）/ 76ad2ad（mark done） | 7 | 先红后绿，失败信息与任务预期一致 |
 | 2026-12-12 | M1 / T01 项目骨架与测试运行器 | ✅ 完成，审查通过 | 91ba3c7（任务）/ 04cc3d3（合并）/ 6c6e67c（mark done） | 2 | 额外验证 A/B/C 均符合预期 |
 
 ## 升级记录（AUTONOMOUS.md §8）
