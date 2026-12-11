@@ -6,17 +6,17 @@
 
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1.5 试玩工具与体验
-- **当前阶段：** PLAN
-- **当前任务：** M1.5 任务计划（尚未开始）
-- **下一步动作：** 派发规划者把 `docs/plans/m1.5-playtest/SPEC.md` 变成可执行任务计划
-- **最近一次核对：** 2026-12-12，main = `c39bb3b`（与 origin/main 一致），`git status` 干净；`docs/plans/m1.5-playtest/SPEC.md` 存在；`bash scripts/test.sh` → `RESULT passed=51 failed=0` + `ALL TESTS PASSED`
+- **当前阶段：** EXECUTE
+- **当前任务：** T01 balanced 与 expand 机器人（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest/T01-bots-balanced-expand.md`
+- **最近一次核对：** 2026-12-12，main = `cee3d98`（与 origin/main 一致），`git status` 干净；`python3 -I tools/verify_plan.py docs/plans/m1.5-playtest` → `PLAN VERIFIED`；`bash scripts/test.sh` → `RESULT passed=51 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
 | M1 MVP | ✅（负责人） | ✅ 已验证 | ✅ 11/11 | — 由 M1.5 的工具补测 | — | ✅ 完成 |
-| M1.5 试玩工具与体验 | ✅ | ⬜ | ⬜ | ⬜ | 0/2 | 🔄 进行中 |
+| M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | 🔄 0/9 | ⬜ | 0/2 | 🔄 进行中 |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M4 工业到信息时代 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1.5 / 计划 | ✅ 完成，门禁通过 | c8b87a9（计划）/ cee3d98（合并） | 51 | 9 个任务文件；verify_plan → PLAN VERIFIED |
 | 2026-12-12 | M1.5 / 设计 | ✅ 完成 | 7111452（设计）/ c39bb3b（合并） | 51 | SPEC、ADR-0004、GDD/backlog 更新 |
 | 2026-12-12 | M1 / T11 地图渲染、镜头与主场景 | ✅ 完成，审查通过 | fa06cdd（任务）/ ef5bcdb（合并）/ 64296c4（mark done） | 51 + 冒烟 | 冒烟自检 exit=1；截图界面正常 |
 | 2026-12-12 | M1 / T10 UI 面板 | ✅ 完成，审查通过 | af6bae5（任务）/ 94eda15（合并）/ a9f6291（mark done） | 51 | 无头测试创建并刷新面板 |
