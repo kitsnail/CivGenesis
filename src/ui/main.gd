@@ -1,3 +1,4 @@
+class_name Main
 extends Node
 ## Root of the game scene. Owns the Game, runs the tick clock, wires UI signals to Actions.
 ## All UI is built in code (no hand-edited .tscn files besides main.tscn).
@@ -68,6 +69,22 @@ func start_game(g: Game) -> void:
 	refresh_ui()
 
 
+## Build the log panel: a translucent background so the log is readable over the map.
+func _make_log_panel() -> PanelContainer:
+	var panel := PanelContainer.new()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.05, 0.05, 0.08, 0.75)
+	style.border_color = Color(1, 1, 1, 0.15)
+	style.set_border_width_all(1)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	panel.add_theme_stylebox_override("panel", style)
+	panel.add_child(log_label)
+	return panel
+
+
 func _build_ui() -> void:
 	add_child(map_view)
 	map_view.add_child(camera)
@@ -119,7 +136,7 @@ func _build_ui() -> void:
 	right.add_child(info_label)
 	log_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	log_label.scroll_following = true
-	right.add_child(log_label)
+	right.add_child(_make_log_panel())
 
 	victory_dialog.title = "文明的曙光"
 	victory_dialog.dialog_text = "你的部落发明了文字，MVP 通关！"
