@@ -118,3 +118,14 @@ func test_simulation_is_deterministic() -> void:
 		Simulation.tick(a)
 		Simulation.tick(b)
 	assert_eq(a.to_dict(), b.to_dict())
+
+
+func test_assign_new_people_prefers_hunter() -> void:
+	var g := _game()
+	g.techs.assign(["stone_tools", "hunting"])
+	g.jobs = {"gatherer": 10}
+	g.population = 13
+	Simulation.assign_new_people(g, 3)
+	assert_eq(g.jobs["hunter"], 3)
+	assert_eq(g.jobs["gatherer"], 10)
+	assert_eq(g.workers_assigned(), 13)
