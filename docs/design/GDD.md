@@ -47,13 +47,13 @@
 - 起始点：平原/草原、紧邻河或海、半径 2 内森林最多的格子。
 
 ### 5.2 领地
-- 以起始格为中心，半径 2（19 格）；科技「部落议事」+1。
+- 以起始格为中心，半径 2（19 格）；科技「部落议事」+1。UI 用边界线标出领地范围（M1.5）。
 - 职业的**工作上限**由领地内对应地形格数决定（例：伐木工上限 = 森林格 × 2）。→ 地图选址决定发展路线（P3）。
 
 ### 5.3 人口与职业
 - 起始 10 人，全部为采集者。每人每回合吃 1 食物。
 - 食物不足：饿死 ⌈缺口/2⌉ 人（至少保留 2 人）。
-- 食物充足（≥ 人口×0.5）且未达住房上限：增长 max(1, ⌊人口×增长率⌋)，新人默认成为采集者。
+- 食物充足（≥ 人口×0.5）且未达住房上限：增长 max(1, ⌊人口×增长率⌋)。新人优先分配到有空余上限的食物职业（农民→猎人→渔民→采集者），否则空闲；事件新增人口同规则。
 - 基础住房 12（山洞与窝棚），茅草屋 +5，泥砖房 +10。
 - 职业（`data/jobs.json`）：采集者、猎人、伐木工、采石工、渔民、长老、农民。超过工作上限的人照样吃饭，但不产出。
 
@@ -64,10 +64,11 @@
 - 科技有前置、花费、效果（`data/techs.json`）。
 - **灵感**：每项科技可定义 `{stat, threshold, bonus}`。当统计量（如累计狩猎食物 `hunt_total`）达到阈值，立刻获得 `花费×bonus` 的进度，并在日志里提示「【灵感】」。
 - 「火」的灵感来自随机事件「雷击森林起火」，bonus = 1.0，即目睹一次就学会用火——这是游戏的第一课。
+- M1.5 为「狩猎」「茅草屋」「口述传统」「文字」补充灵感：狩猎/口述传统用累计采集，茅草屋用累计伐木，文字用长老累计知识；具体阈值与 bonus 见 `data/techs.json` 与 M1.5 SPEC。
 - 进度可以在前置未满足时累积，前置满足后才解锁。
 
 ### 5.6 建筑
-在领地内、地形允许、空地块上建造，消耗资源（`data/buildings.json`）。效果类型：`housing`、`storage`、`growth_bonus`、`job_bonus`、`produce`、农田提供农民工位。
+在领地内、地形允许、空地块上建造，消耗资源（`data/buildings.json`）。效果类型：`housing`、`storage`、`growth_bonus`、`job_bonus`、`job_capacity_bonus`、`produce`、农田提供农民工位。`job_capacity_bonus` 让建筑/科技增加职业工作上限（例：狩猎营地每座 +2 猎人上限）。
 
 ### 5.7 事件
 每回合对每个事件掷骰（`data/events.json`）。效果：资源增减、按人口比例增减、人口增减、统计量增加。部分科技可抵抗事件（如兽皮衣物使严冬损失减半）。
@@ -100,6 +101,7 @@ MVP 胜利条件：掌握「文字」。
 | `unlock_jobs` | 科技 | 字符串数组 | 解锁职业 |
 | `unlock_buildings` | 科技 | 字符串数组 | 解锁建筑 |
 | `job_bonus` | 科技/建筑 | {职业: 比例} | 职业产出 +比例 |
+| `job_capacity_bonus` | 科技/建筑 | {职业: 整数} | 职业工作上限 + |
 | `growth_bonus` | 科技/建筑 | 数值 | 人口增长率 + |
 | `knowledge_bonus` | 科技 | 数值 | 知识产出 ×(1+和) |
 | `territory_radius` | 科技 | 整数 | 领地半径 + |
@@ -110,7 +112,7 @@ MVP 胜利条件：掌握「文字」。
 
 ## 7. 平衡目标（由自动化测试守护）
 
-- 自动玩家（`AutoPlayer`）在种子 1–5 上都能通关 MVP，回合数在 **[250, 1500]** 之间（`tests/unit/test_balance.gd`）。2026-12-12 实测：288–335 回合，约公元前 7000 年发明文字。
+- 自动玩家（`AutoPlayer`）在种子 1–5 上都能通关 MVP，回合数在 **[250, 1500]** 之间（`tests/unit/test_balance.gd`）。2026-12-12 M1 实测：288–335 回合；M1.5 数据校准后实测：种子 1–5 为 260、253、293、254、288 回合（约公元前 7000 年发明文字）。
 - 人类玩家预期比机器人慢 1.5–3 倍：MVP 约 10–20 分钟（1x 速度）。
 - 从 M1.5 起，可玩性由自动试玩工具按 `docs/process/AUTONOMOUS.md` §6 的阈值 Q1–Q9 衡量（科技间隔、时代占比、饥荒压力、策略多样性等）。
 
@@ -119,12 +121,13 @@ MVP 胜利条件：掌握「文字」。
 ```
 src/core/   纯逻辑（RefCounted，无 Node），可无头测试
   hex_math  world_map  game_data  game  rules  actions  simulation  auto_player  save_system
+  bots/     试玩机器人（balanced/expand/hoard/random，只调用 Actions.*）
 src/ui/     Godot 节点，全部用代码构建（只有 main.tscn 一个场景文件）
   main  map_view  map_camera  top_bar  jobs_panel  build_panel  tech_panel
 data/       JSON 内容
 tests/      自研极简测试框架（tests/test_case.gd + tests/run_tests.gd）
 scripts/    test.sh（单元测试） smoke.sh（启动真实场景冒烟）
-tools/      调试工具（ascii_map.gd：文本打印地图）
+tools/      调试工具（ascii_map.gd：文本打印地图；playtest.gd：自动试玩与指标报告）
 ```
 
 依赖方向只能是 `ui → core → data`；core 不得引用任何 ui 类或 Node。见 [ADR-0002](../adr/0002-pure-core-code-built-ui.md)。
@@ -134,7 +137,7 @@ tools/      调试工具（ascii_map.gd：文本打印地图）
 | 里程碑 | 目标 | 计划文档 |
 |---|---|---|
 | **M1 MVP** | 原始→农业时代可通关，21 项科技，存档 | [docs/plans/mvp/](../plans/mvp/README.md) |
-| M1.5 试玩工具与体验 | 自动试玩工具（4 种机器人策略 + 指标报告）；体验修复（backlog B2 B3 B4 B6 B8） | 设计者自主编写 |
+| M1.5 试玩工具与体验 | 自动试玩工具（4 种机器人策略 + 指标报告）；体验修复（backlog B2 B3 B4 B6 B8）；Q3 科技间隔修复 | [docs/plans/m1.5-playtest/SPEC.md](../plans/m1.5-playtest/SPEC.md) |
 | M2 青铜与城市 | 青铜时代；多聚落；道路；贸易；伟人 | 设计者自主编写 |
 | M3 古典与中世纪 | 邻居部落（交易/冲突事件）；奇迹建筑；文化 | 设计者自主编写 |
 | M4 工业到信息时代 | 污染/环境债；能源；终局科技（全部 8 个时代）；成就与结算 | 设计者自主编写 |
