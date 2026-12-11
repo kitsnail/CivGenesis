@@ -7,16 +7,16 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1.5 试玩工具与体验
 - **当前阶段：** EXECUTE
-- **当前任务：** T06 B3 日志面板背景（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest/T06-log-panel-background.md`
-- **最近一次核对：** 2026-12-12，main = `572246a`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=61 failed=0` + `ALL TESTS PASSED`；试玩种子 1–2 → 8 records, 0 violations
+- **当前任务：** T07 B4 领地边界线（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest/T07-territory-boundary.md`
+- **最近一次核对：** 2026-12-12，main = `be35c37`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=62 failed=0` + `ALL TESTS PASSED`；`bash scripts/smoke.sh` → `SMOKE PASSED`
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
 | M1 MVP | ✅（负责人） | ✅ 已验证 | ✅ 11/11 | — 由 M1.5 的工具补测 | — | ✅ 完成 |
-| M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | 🔄 5/9 | ⬜ | 0/2 | 🔄 进行中 |
+| M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | 🔄 6/9 | ⬜ | 0/2 | 🔄 进行中 |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M4 工业到信息时代 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1.5 / T06 B3 日志面板背景 | ✅ 完成，审查通过 | 213dd67（任务）/ 0984a33（合并）/ be35c37（mark done） | 62 | 半透明 PanelContainer；冒烟通过 |
 | 2026-12-12 | M1.5 / T05 B2 新生人口分配 | ✅ 完成，审查通过（含 L2 修复） | 9a0a4d8（首次）/ acb7387（修复）/ 578e255 + 1e4ca84（合并）/ 572246a（README） | 61 | 审查发现 core 硬编码 FOOD_JOBS（§5.6）；调试者改为数据推导并记录 docs/blocked/T05.md |
 | 2026-12-12 | M1.5 / T04 Q3 数据校准 + job_capacity_bonus | ✅ 完成，审查通过 | 2ebe9a8（任务）/ b32a7e3（合并）/ f419274（mark done） | 60 | Q3=22；平衡种子 260/253/293/254/288 |
 | 2026-12-12 | M1.5 / T03 自动试玩工具与报告 | ✅ 完成，审查通过 | 56eae42（任务）/ 0d7223e（合并）/ 26941a8（mark done） | 58 | 一处必要偏离：STRATEGIES 加 Array[String] 类型 |
