@@ -7,15 +7,15 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1 MVP
 - **当前阶段：** EXECUTE
-- **当前任务：** T05（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T05-game-state.md`
-- **最近一次核对：** 2026-12-12，main = `2135b09`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=18 failed=0` + `ALL TESTS PASSED`
+- **当前任务：** T06（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T06-rules-actions.md`
+- **最近一次核对：** 2026-12-12，main = `39f7357`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=22 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
-| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 4/11 | — 由 M1.5 的工具补测 | — | 🔄 |
+| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 5/11 | — 由 M1.5 的工具补测 | — | 🔄 |
 | M1.5 试玩工具与体验 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1 / T05 游戏状态 Game | ✅ 完成，审查通过 | 1e918ae（任务）/ 07694ee（合并）/ 39f7357（mark done） | 22 | 字典往返与 rng 状态恢复通过 |
 | 2026-12-12 | M1 / T04 地图生成 WorldMap | ✅ 完成，审查通过 | 0df7220（任务）/ 848f347（合并）/ 2135b09（mark done） | 18 | ascii 地图验证 ocean=1356 |
 | 2026-12-12 | M1 / T03 内容数据与加载校验 GameData | ✅ 完成，审查通过 | 0a506a7（任务）/ 1d3c115（合并）/ 4e04a3b（mark done） | 12 | 6 个 JSON 语法验证通过 |
 | 2026-12-12 | M1 / T02 六边形坐标数学 HexMath | ✅ 完成，审查通过 | 48eb4ac（任务）/ e5db34d（合并）/ 76ad2ad（mark done） | 7 | 先红后绿，失败信息与任务预期一致 |
