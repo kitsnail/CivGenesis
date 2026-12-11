@@ -90,3 +90,16 @@ func test_map_view_territory_boundary_edges() -> void:
 		assert_true(inside.has(e[0]))
 		assert_true(not inside.has(e[1]))
 	view.free()
+
+
+func test_top_bar_shows_next_goal() -> void:
+	var g := Game.new_game(data, 1)
+	var bar := TopBar.new()
+	bar.refresh(g, 1)
+	assert_true(bar.goal_label.text.begins_with("下一步："))
+	assert_true(bar.goal_label.text.contains("研究"))
+	g.current_research = "fire"
+	g.research_progress["fire"] = 10.0
+	bar.refresh(g, 1)
+	assert_true(bar.goal_label.text.contains("完成「火」"))
+	bar.free()
