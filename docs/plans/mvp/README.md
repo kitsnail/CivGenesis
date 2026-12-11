@@ -25,7 +25,7 @@
 | T07 | [回合模拟 Simulation](T07-simulation.md) | T06 | 43 | ✅ 完成 | 9f098be |
 | T08 | [自动玩家与平衡测试](T08-auto-player-balance.md) | T07 | 44 | ✅ 完成 | 03e24ba |
 | T09 | [存档系统 SaveSystem](T09-save-system.md) | T08 | 47 | ✅ 完成 | 34cbcca |
-| T10 | [UI 面板](T10-ui-panels.md) | T09 | 51 | ⬜ 待办 | |
+| T10 | [UI 面板](T10-ui-panels.md) | T09 | 51 | ✅ 完成 | af6bae5 |
 | T11 | [地图渲染、镜头与主场景](T11-map-view-main.md) | T10 | 51 + 冒烟 | ⬜ 待办 | |
 | T12 | [人工试玩检查点](T12-human-playtest.md) | 项目完成 | — | ⏸ 推迟到项目最终验收（不阻塞） | |
 
