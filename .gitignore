@@ -1,0 +1,7 @@
+# Godot
+.godot/
+*.import
+export/
+build/
+# OS
+.DS_Store
