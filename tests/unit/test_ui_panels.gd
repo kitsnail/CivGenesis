@@ -1,0 +1,53 @@
+extends TestCase
+## UI panels are plain Controls: they can be built and refreshed without a running scene.
+## These tests catch script errors and check the visible text reflects game state.
+
+var data := GameData.load_from_dir("res://data")
+
+
+func test_top_bar_shows_year_and_population() -> void:
+	var g := Game.new_game(data, 1)
+	var bar := TopBar.new()
+	bar.refresh(g, 1)
+	assert_true(bar._status.text.contains("公元前 12000 年"), bar._status.text)
+	assert_true(bar._status.text.contains("人口 10/12"), bar._status.text)
+	bar.free()
+
+
+func test_jobs_panel_hides_locked_jobs() -> void:
+	var g := Game.new_game(data, 1)
+	var p := JobsPanel.new()
+	p.setup(data)
+	p.refresh(g)
+	assert_true(p._rows["gatherer"]["row"].visible)
+	assert_true(not p._rows["hunter"]["row"].visible)
+	g.techs.assign(["stone_tools", "hunting"])
+	p.refresh(g)
+	assert_true(p._rows["hunter"]["row"].visible)
+	p.free()
+
+
+func test_build_panel_shows_unlocked_buildings_with_cost() -> void:
+	var g := Game.new_game(data, 1)
+	var p := BuildPanel.new()
+	p.setup(data)
+	g.techs.assign(["fire"])
+	p.refresh(g, "campfire")
+	var btn: Button = p._buttons["campfire"]
+	assert_true(btn.visible)
+	assert_true(btn.button_pressed)
+	assert_true(btn.text.contains("木10"), btn.text)
+	assert_true(not p._buttons["hut"].visible)
+	p.free()
+
+
+func test_tech_panel_states() -> void:
+	var g := Game.new_game(data, 1)
+	var p := TechPanel.new()
+	p.setup(data)
+	g.techs.assign(["fire"])
+	p.refresh(g)
+	assert_true(p._buttons["fire"].disabled and p._buttons["fire"].text.begins_with("✓"))
+	assert_true(not p._buttons["stone_tools"].disabled)
+	assert_true(p._buttons["hunting"].disabled and p._buttons["hunting"].text.contains("石器"))
+	p.free()
