@@ -40,7 +40,7 @@ PLAN VERIFIED
 | # | 任务 | 依赖 | 完成后测试数 | 状态 | 提交 |
 |---|---|---|---|---|---|
 | T01 | [balanced 与 expand 机器人](T01-bots-balanced-expand.md) | — | 54 | ✅ 完成 | d5969f0 |
-| T02 | [hoard 与 random 机器人](T02-bots-hoard-random.md) | T01 | 56 | ⬜ 待办 | |
+| T02 | [hoard 与 random 机器人](T02-bots-hoard-random.md) | T01 | 56 | ✅ 完成 | c39d2fb |
 | T03 | [自动试玩工具与报告](T03-playtest-tool.md) | T01, T02 | 58 | ⬜ 待办 | |
 | T04 | [Q3 数据校准 + job_capacity_bonus](T04-data-calibration-capacity.md) | T03 | 60 | ⬜ 待办 | |
 | T05 | [B2 新生人口分配](T05-new-people-assignment.md) | T04 | 61 | ⬜ 待办 | |
