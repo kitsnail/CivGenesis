@@ -31,3 +31,31 @@ func test_expand_bot_prefers_housing() -> void:
 	for i in 10:
 		bot.play_turn(g)
 	assert_true(Rules.count_buildings(g, "hut") > 0)
+
+
+func test_hoard_bot_builds_granary() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(["fire", "stone_tools", "agriculture", "pottery"])
+	g.resources["wood"] = 100.0
+	g.resources["stone"] = 100.0
+	var bot := HoardBot.new()
+	for i in 10:
+		bot.play_turn(g)
+	assert_true(Rules.count_buildings(g, "granary") > 0)
+
+
+func test_random_bot_is_deterministic_and_independent() -> void:
+	var a := Game.new_game(data, 1)
+	var b := Game.new_game(data, 1)
+	var ba := RandomBot.new(1)
+	var bb := RandomBot.new(1)
+	var rng_before := a.rng.state
+	ba.play_turn(a)
+	assert_eq(a.rng.state, rng_before, "random bot must not use game.rng")
+	bb.play_turn(b)
+	for i in 50:
+		ba.play_turn(a)
+		Simulation.tick(a)
+		bb.play_turn(b)
+		Simulation.tick(b)
+	assert_eq(a.to_dict(), b.to_dict())
