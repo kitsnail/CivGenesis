@@ -38,6 +38,14 @@ func test_job_capacity_terrain_building_unlimited() -> void:
 	assert_eq(Rules.job_capacity(g, "farmer"), 3)
 
 
+func test_job_capacity_bonus_from_hunting_camp() -> void:
+	var g := _game()
+	g.techs.assign(["stone_tools", "hunting"])
+	var base := Rules.job_capacity(g, "hunter")
+	g.buildings.append({"id": "hunting_camp", "x": 0, "y": 0})
+	assert_eq(Rules.job_capacity(g, "hunter"), base + 2)
+
+
 func test_researchable_respects_prerequisites() -> void:
 	var g := _game()
 	var r := Rules.researchable_techs(g)
@@ -97,3 +105,19 @@ func test_build_outside_territory_and_limit() -> void:
 		if c != g.territory_center and Actions.can_build(g, "campfire", c) != "地形不适合":
 			assert_eq(Actions.build(g, "campfire", c), "已达到数量上限")
 			return
+
+
+func test_unknown_job_capacity_bonus_detected() -> void:
+	var raw := {
+		"terrain": {"terrains": [{"id": "plains", "land": true}]},
+		"eras": {"eras": [{"id": "e1", "years_per_tick": 10, "advance_tech": "a"}], "start_year": -100, "victory_tech": "b"},
+		"jobs": {"jobs": [{"id": "gatherer", "produces": {"food": 1.0}, "terrains": ["plains"], "workers_per_tile": 2}], "start_jobs": ["gatherer"]},
+		"buildings": {"buildings": [{"id": "hut", "cost": {"wood": 1}, "terrains": ["plains"], "effects": {"housing": 5}}]},
+		"techs": {"techs": [
+			{"id": "a", "era": "e1", "cost": 10, "requires": []},
+			{"id": "b", "era": "e1", "cost": 10, "requires": ["a"], "effects": {"unlock_buildings": ["hut"], "job_capacity_bonus": {"nope": 2}}},
+		]},
+		"events": {"events": []},
+	}
+	var d := GameData.from_raw(raw)
+	assert_true(str(d.errors).contains("job_capacity_bonus for unknown job nope"), str(d.errors))

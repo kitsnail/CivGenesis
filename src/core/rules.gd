@@ -70,16 +70,21 @@ static func count_buildings(g: Game, building_id: String) -> int:
 	return n
 
 
-## Max workers that can be productive in a job (limited by terrain tiles or buildings).
+## Max workers that can be productive in a job (limited by terrain tiles or buildings,
+## plus any job_capacity_bonus from techs/buildings).
 static func job_capacity(g: Game, job_id: String) -> int:
 	var job: Dictionary = g.data.jobs[job_id]
 	var building: String = job.get("building", "")
+	var base := 0
 	if building != "":
-		return count_buildings(g, building) * int(job.get("workers_per_building", 0))
-	var terrains: Array = job.get("terrains", [])
-	if terrains.is_empty():
-		return UNLIMITED
-	return g.map.count_terrain(territory_cells(g), terrains) * int(job.get("workers_per_tile", 0))
+		base = count_buildings(g, building) * int(job.get("workers_per_building", 0))
+	else:
+		var terrains: Array = job.get("terrains", [])
+		if terrains.is_empty():
+			base = UNLIMITED
+		else:
+			base = g.map.count_terrain(territory_cells(g), terrains) * int(job.get("workers_per_tile", 0))
+	return base + int(sum_effect_entry(g, "job_capacity_bonus", job_id))
 
 
 static func available_jobs(g: Game) -> Array[String]:

@@ -64,7 +64,7 @@ func test_inspiration_grants_progress_once() -> void:
 	g.stats["lightning_seen"] = 1.0
 	Simulation._inspirations(g)
 	Simulation._inspirations(g)
-	assert_eq(g.research_progress.get("fire", 0.0), 60.0)
+	assert_eq(g.research_progress.get("fire", 0.0), 40.0)
 	Simulation._unlock_completed(g)
 	assert_true(g.has_tech("fire"), "full-bonus inspiration unlocks fire immediately")
 
@@ -82,7 +82,7 @@ func test_era_advances_on_agriculture() -> void:
 func test_victory_on_writing_stops_time() -> void:
 	var g := _game()
 	g.techs.assign(data.tech_order.filter(func(t): return t != "writing"))
-	g.research_progress["writing"] = 800.0
+	g.research_progress["writing"] = 1200.0
 	Simulation._unlock_completed(g)
 	assert_true(g.victory)
 	var year := g.year
