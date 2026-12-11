@@ -18,7 +18,7 @@
 |---|---|---|---|---|---|
 | T01 | [项目骨架与测试运行器](T01-scaffold-test-runner.md) | — | 2 | ✅ 完成 | 91ba3c7 |
 | T02 | [六边形坐标数学 HexMath](T02-hex-math.md) | T01 | 7 | ✅ 完成 | 48eb4ac |
-| T03 | [内容数据与加载校验 GameData](T03-game-data.md) | T01 | 12 | ⬜ 待办 | |
+| T03 | [内容数据与加载校验 GameData](T03-game-data.md) | T01 | 12 | ✅ 完成 | 0a506a7 |
 | T04 | [地图生成 WorldMap](T04-world-map.md) | T02, T03 | 18 | ⬜ 待办 | |
 | T05 | [游戏状态 Game](T05-game-state.md) | T04 | 22 | ⬜ 待办 | |
 | T06 | [规则计算 Rules 与玩家指令 Actions](T06-rules-actions.md) | T05 | 31 | ⬜ 待办 | |
