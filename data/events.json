@@ -1,0 +1,14 @@
+{
+  "events": [
+    {"id": "lightning_fire", "name": "雷击森林起火", "chance": 0.06, "requires_tech": "", "forbids_tech": "fire",
+     "text": "雷电劈中了森林，族人第一次近距离看到了火焰。", "effects": {"stats": {"lightning_seen": 1}}},
+    {"id": "harsh_winter", "name": "严冬", "chance": 0.04, "requires_tech": "", "forbids_tech": "",
+     "text": "严冬来袭，食物储备大量消耗。", "effects": {"resources_per_pop": {"food": -2.0}}},
+    {"id": "bountiful_season", "name": "丰饶之季", "chance": 0.05, "requires_tech": "", "forbids_tech": "",
+     "text": "果实累累，猎物丰盛。", "effects": {"resources": {"food": 30}}},
+    {"id": "sickness", "name": "疾病", "chance": 0.02, "requires_tech": "", "forbids_tech": "",
+     "text": "一场疾病在部落中蔓延。", "effects": {"population_fraction": -0.1}},
+    {"id": "wandering_family", "name": "流浪的家族", "chance": 0.03, "requires_tech": "fire", "forbids_tech": "",
+     "text": "被篝火吸引，一个流浪家族加入了部落。", "effects": {"population": 3}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "buildings": [
+    {"id": "campfire",      "name": "篝火",   "cost": {"wood": 10},              "terrains": ["plains", "grassland", "forest", "hills"], "limit": 1, "effects": {"growth_bonus": 0.02}},
+    {"id": "hut",           "name": "茅草屋", "cost": {"wood": 20},              "terrains": ["plains", "grassland", "forest", "hills"], "limit": 0, "effects": {"housing": 5}},
+    {"id": "hunting_camp",  "name": "狩猎营地", "cost": {"wood": 15},            "terrains": ["forest", "grassland"], "limit": 3, "effects": {"job_bonus": {"hunter": 0.2}}},
+    {"id": "granary",       "name": "粮仓",   "cost": {"wood": 20, "stone": 20}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"storage": {"food": 200}}},
+    {"id": "farm",          "name": "农田",   "cost": {"wood": 10},              "terrains": ["plains", "grassland"], "limit": 0, "effects": {}},
+    {"id": "pasture",       "name": "牧场",   "cost": {"wood": 20},              "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"produce": {"food": 3.0}}},
+    {"id": "brick_house",   "name": "泥砖房", "cost": {"wood": 10, "stone": 15}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"housing": 10}}
+  ]
+}

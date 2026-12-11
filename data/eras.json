@@ -1,0 +1,8 @@
+{
+  "eras": [
+    {"id": "primitive",    "name": "原始时代", "years_per_tick": 20, "advance_tech": "agriculture"},
+    {"id": "agricultural", "name": "农业时代", "years_per_tick": 10, "advance_tech": "writing"}
+  ],
+  "start_year": -12000,
+  "victory_tech": "writing"
+}

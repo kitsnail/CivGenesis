@@ -1,0 +1,12 @@
+{
+  "terrains": [
+    {"id": "ocean",     "name": "深海", "color": "#1d4e89", "land": false},
+    {"id": "coast",     "name": "浅海", "color": "#3f7fbf", "land": false},
+    {"id": "plains",    "name": "平原", "color": "#c9c27a", "land": true},
+    {"id": "grassland", "name": "草原", "color": "#8dbf5a", "land": true},
+    {"id": "forest",    "name": "森林", "color": "#2f6b34", "land": true},
+    {"id": "hills",     "name": "丘陵", "color": "#9a8259", "land": true},
+    {"id": "mountain",  "name": "高山", "color": "#6f6a66", "land": true},
+    {"id": "river",     "name": "河流", "color": "#5aa9e6", "land": true}
+  ]
+}

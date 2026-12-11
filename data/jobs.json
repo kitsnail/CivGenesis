@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {"id": "gatherer",    "name": "采集者", "produces": {"food": 1.5},      "terrains": ["plains", "grassland", "forest", "river"], "workers_per_tile": 2, "stat": "gather_total"},
+    {"id": "hunter",      "name": "猎人",   "produces": {"food": 2.5},      "terrains": ["forest", "grassland"], "workers_per_tile": 1, "stat": "hunt_total"},
+    {"id": "woodcutter",  "name": "伐木工", "produces": {"wood": 1.0},      "terrains": ["forest"], "workers_per_tile": 2, "stat": "wood_total"},
+    {"id": "stonecutter", "name": "采石工", "produces": {"stone": 0.8},     "terrains": ["hills", "mountain"], "workers_per_tile": 2, "stat": "stone_total"},
+    {"id": "fisher",      "name": "渔民",   "produces": {"food": 2.0},      "terrains": ["coast", "river"], "workers_per_tile": 2, "stat": "fish_total"},
+    {"id": "elder",       "name": "长老",   "produces": {"knowledge": 1.0}, "terrains": [], "workers_per_tile": 0, "stat": "elder_total"},
+    {"id": "farmer",      "name": "农民",   "produces": {"food": 3.0},      "terrains": [], "workers_per_tile": 0, "building": "farm", "workers_per_building": 3, "stat": "farm_total"}
+  ],
+  "start_jobs": ["gatherer"]
+}
