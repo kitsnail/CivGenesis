@@ -44,7 +44,7 @@ PLAN VERIFIED
 | T03 | [自动试玩工具与报告](T03-playtest-tool.md) | T01, T02 | 58 | ✅ 完成 | 56eae42 |
 | T04 | [Q3 数据校准 + job_capacity_bonus](T04-data-calibration-capacity.md) | T03 | 60 | ✅ 完成 | 2ebe9a8 |
 | T05 | [B2 新生人口分配](T05-new-people-assignment.md) | T04 | 61 | ✅ 完成 | acb7387 |
-| T06 | [B3 日志面板背景](T06-log-panel-background.md) | T05 | 62 | ⬜ 待办 | |
+| T06 | [B3 日志面板背景](T06-log-panel-background.md) | T05 | 62 | ✅ 完成 | 213dd67 |
 | T07 | [B4 领地边界线](T07-territory-boundary.md) | T06 | 63 | ⬜ 待办 | |
 | T08 | [B8 下一个目标提示](T08-next-goal-hint.md) | T07 | 64 | ⬜ 待办 | |
 | T09 | [全量验证](T09-full-verification.md) | T08 | 64 + 冒烟 + 试玩 | ⬜ 待办 | |
