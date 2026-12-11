@@ -27,7 +27,7 @@
 | T09 | [存档系统 SaveSystem](T09-save-system.md) | T08 | 47 | ⬜ 待办 | |
 | T10 | [UI 面板](T10-ui-panels.md) | T09 | 51 | ⬜ 待办 | |
 | T11 | [地图渲染、镜头与主场景](T11-map-view-main.md) | T10 | 51 + 冒烟 | ⬜ 待办 | |
-| T12 | [人工试玩检查点](T12-human-playtest.md) | T11 | — | ⬜ 待办（负责人） | |
+| T12 | [人工试玩检查点](T12-human-playtest.md) | 项目完成 | — | ⏸ 推迟到项目最终验收（不阻塞） | |
 
 状态取值：`⬜ 待办` / `🔄 进行中` / `✅ 完成` / `⛔ BLOCKED`。任务严格串行执行：上一个任务合并到 main 并全绿后，才开始下一个。
 
@@ -42,15 +42,17 @@
 2. 实现 Agent 结束后，编排者**自己**运行 `git log --oneline -3`、`bash scripts/test.sh | tail -2`，核对报告中的证据是真实的。
 3. （可选，推荐）再交给一个全新的审查 Agent：
    > 审查 main 上最近一次合并（git show --stat HEAD^2 与 git diff HEAD^1 HEAD）。对照 docs/plans/mvp/T0X-xxx.md 检查：代码是否与任务文件逐字一致；是否修改了任务范围外的文件；是否违反 AGENTS.md §5。只报告问题，不要修改代码。
-4. 报告 BLOCKED 或审查发现问题 → 编排者停止流水线，把问题交给负责人。**不要**让下一个任务在红色基线上开始。
+4. 报告 BLOCKED 或审查发现问题 → 按 `docs/process/AUTONOMOUS.md` §8 的升级阶梯处理（调试者 → 重新规划 → 仅在 L4 停下找负责人）。**不要**让下一个任务在红色基线上开始。
+
+完整的全自主流程与各角色提示词见 `docs/process/AUTONOMOUS.md` 与 `docs/process/PROMPTS.md`。
 
 ## 里程碑验收（M1 完成的定义）
 
 - [ ] T01–T11 全部 ✅，`bash scripts/test.sh` → `RESULT passed=51 failed=0` + `ALL TESTS PASSED`
 - [ ] `bash scripts/smoke.sh` → `SMOKE PASSED`
-- [ ] T12 人工试玩清单由负责人勾选完毕
-- [ ] `docs/backlog.md` 中记录了试玩反馈
+- [ ] M1 的可玩性指标由 M1.5 交付的自动试玩工具补测（见 `docs/process/AUTONOMOUS.md` §5–§6）
+- [ ] T12 人工试玩推迟到项目最终验收，不阻塞后续里程碑
 
 ## 之后
 
-M2+ 的计划在 M1 验收、负责人看过试玩反馈后再写（`docs/plans/TEMPLATE-task.md`）。现在**不要**提前实现 GDD 中 M2+ 的任何内容。
+M1 完成后，按 `docs/process/AUTONOMOUS.md` 进入 M1.5（自动试玩工具与体验修复），由设计者、规划者自主产出后续计划。执行本计划的任务时**不要**提前实现 GDD 中 M2+ 的任何内容。

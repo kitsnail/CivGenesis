@@ -23,6 +23,7 @@ macOS（Apple Silicon）上的 2D 六边形文明模拟游戏，Godot 4.7.2 + GD
 | 文本查看地图 | `godot --headless --path . --script res://tools/ascii_map.gd -- 42` | 打印 40 行字符地图 |
 | 手动开玩（人类） | `godot --path .` | 弹出游戏窗口 |
 | 演示自动玩 | `godot --path . -- --seed=1 --autoplay --speed=4` | 窗口中自动发展 |
+| 验证一份计划可执行 | `python3 -I tools/verify_plan.py docs/plans/<里程碑>` | 最后一行 `PLAN VERIFIED` |
 
 **判断测试是否通过，只看 `scripts/test.sh` 的最后一行和退出码。** 不要直接调用 `godot --script res://tests/run_tests.gd` 来下结论——它会把运行时错误判为 PASS（见 §6.1）。
 
@@ -63,10 +64,10 @@ macOS（Apple Silicon）上的 2D 六边形文明模拟游戏，Godot 4.7.2 + GD
 3. **禁止修改 `tests/unit/test_balance.gd` 中的 `MIN_TICKS`/`MAX_TICKS`**。平衡测试失败说明你的数值改动破坏了平衡，回退数值。
 4. 禁止在 `src/core/` 中引用任何 Node、`get_tree()`、`Input`、UI 类，或使用全局 `randf()`/`randi()`/`randomize()`（随机只能用 `game.rng`）。
 5. 禁止新建 `.tscn`/`.tres` 文件（UI 用代码构建，见 ADR-0002）。
-6. 禁止在代码中硬编码具体科技/建筑/职业 id 来写规则（`AutoPlayer` 与测试除外）。新内容写进 `data/*.json`。
+6. 禁止在代码中硬编码具体科技/建筑/职业 id 来写规则（`AutoPlayer`、`src/core/bots/` 中的试玩机器人与测试除外）。新内容写进 `data/*.json`。
 7. 禁止引入第三方插件/资源（包括 GUT 测试框架）。
-8. 禁止 `git push`、`git reset --hard`、`git rebase`、`git commit --amend`、删除分支以外的历史改写。
-9. 禁止编辑已 Accepted 的 ADR。设计变化 → 新建 ADR 并在报告中请求负责人批准。
+8. 禁止 `git reset --hard`、`git rebase`、`git commit --amend`、`git push --force` 及任何历史改写。`git push` 只允许**编排者**执行，且只能是 `git push origin main`（以及设计/计划分支合并后的同一命令）。
+9. 禁止编辑已 Accepted 的 ADR。设计变化由**设计者**新建 ADR 取代旧的（新 ADR 写明 `Supersedes: ADR-XXXX`），状态为 `Accepted（自主决策，负责人可推翻）`，无需等待批准。
 10. 禁止声称"完成/通过"而不贴出命令输出。
 
 ## 6. 已验证的陷阱（2026-12-12，Godot 4.7.2，M1 Max）
@@ -110,6 +111,22 @@ macOS（Apple Silicon）上的 2D 六边形文明模拟游戏，Godot 4.7.2 + GD
 需要负责人决定的事：无 | <具体问题 + 选项 + 推荐>
 ```
 
-## 9. 写新计划（M2 及以后）
+## 9. 全自主流程与写新计划
 
-新里程碑的任务文件按 `docs/plans/TEMPLATE-task.md` 编写：每个任务必须给出完整代码、先失败后通过的测试、可运行的验证命令。设计层面的新机制先改 GDD 并请求负责人批准，再写任务。
+整个项目按 [`docs/process/AUTONOMOUS.md`](docs/process/AUTONOMOUS.md) 全自主推进（设计 → 计划 → 实现 → 审查 → 自动试玩 → 修复），进度唯一来源是 `docs/STATUS.md`。各角色的提示词在 `docs/process/PROMPTS.md`。
+
+新里程碑的任务文件按 `docs/plans/TEMPLATE-task.md` 编写：每个被创建或修改的文件都给出**完整内容**，测试先失败后通过，并写明累计测试数。计划合并前，`python3 -I tools/verify_plan.py docs/plans/<里程碑>` 必须输出 `PLAN VERIFIED`。
+
+## 10. 权限边界（负责人 2026-12-12 授权）
+
+**允许（无需询问）：**
+- 编排者在每个任务、设计或计划核对通过后执行 `git push origin main`。
+- 设计者新增 ADR、修改 GDD 与里程碑范围（写明理由）。
+- M5 中下载 Godot 4.7.2 官方 macOS 导出模板：只能从 `github.com/godotengine/godot` 的 4.7.2-stable 发布页下载，必须用同一发布页提供的 SHA512 校验和核对，安装到 `~/Library/Application Support/Godot/export_templates/4.7.2.stable/`。
+- 在 `/tmp` 下创建临时目录做原型和验证。
+
+**禁止（需要时按 AUTONOMOUS.md §8 L4 停止并上报）：**
+- 安装上述导出模板以外的任何软件、包或插件（包括 pip/brew/npm 安装）。
+- 使用任何外部美术、音频、字体素材，以及付费服务或需要凭据的服务。画面一律用代码绘制。
+- 强制推送、改写历史、删除远程分支、修改仓库设置。
+- 修改本节（§10）和 §5。

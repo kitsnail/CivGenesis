@@ -9,6 +9,8 @@
 - 当前计划（M1 MVP）：[docs/plans/mvp/README.md](docs/plans/mvp/README.md)
 - 架构决策：[docs/adr/](docs/adr/)
 - 已知问题与待办：[docs/backlog.md](docs/backlog.md)
+- 全自主开发流程：[docs/process/AUTONOMOUS.md](docs/process/AUTONOMOUS.md)（启动提示词见 [PROMPTS.md](docs/process/PROMPTS.md) §0）
+- 当前进度：[docs/STATUS.md](docs/STATUS.md)
 
 ## 快速开始
 

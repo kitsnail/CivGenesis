@@ -1,8 +1,9 @@
 # T12 人工试玩检查点（负责人执行）
 
-> 这是 M1 唯一由人类完成的任务。Agent 不能看屏幕、不能判断"好不好玩"，所以在这里停下来。
+> **已推迟到项目最终验收**（`docs/process/AUTONOMOUS.md` §7 第 7 条）。全自主开发期间 Agent 不执行本任务，也不因本任务停下；开发过程中的"试玩"由自动试玩工具完成。
+> 项目完成后，负责人用最终版本（`build/CivGenesis.app` 或 `godot --path .`）走一遍本清单。
 
-**前置：** T01–T11 全部 ✅，`bash scripts/test.sh` 与 `bash scripts/smoke.sh` 均通过。
+**前置：** `docs/STATUS.md` 显示 `PROJECT COMPLETE`。
 
 ## 启动
 
