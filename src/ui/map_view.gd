@@ -40,6 +40,20 @@ func cell_center(cell: Vector2i) -> Vector2:
 	return HexMath.cell_to_pixel(cell, HEX_SIZE)
 
 
+## Pairs (territory cell, neighbour outside the territory) for the outer boundary.
+func territory_boundary_edges() -> Array:
+	var cells := Rules.territory_cells(game)
+	var inside := {}
+	for c in cells:
+		inside[c] = true
+	var edges: Array = []
+	for c in cells:
+		for n in HexMath.neighbors(c):
+			if not inside.has(n):
+				edges.append([c, n])
+	return edges
+
+
 func _draw() -> void:
 	if game == null:
 		return
@@ -66,6 +80,22 @@ func _draw_territory() -> void:
 	for c in Rules.territory_cells(game):
 		var pts := HexMath.corners(cell_center(c), HEX_SIZE)
 		draw_colored_polygon(pts, Color(1, 1, 1, 0.12))
+	for edge in territory_boundary_edges():
+		var c: Vector2i = edge[0]
+		var n: Vector2i = edge[1]
+		var pts := HexMath.corners(cell_center(c), HEX_SIZE)
+		var edge_mid := (cell_center(c) + cell_center(n)) / 2.0
+		var best_i := -1
+		var best_d := INF
+		for i in 6:
+			var a := pts[i]
+			var b := pts[(i + 1) % 6]
+			var mid := (a + b) / 2.0
+			var d := mid.distance_squared_to(edge_mid)
+			if d < best_d:
+				best_d = d
+				best_i = i
+		draw_line(pts[best_i], pts[(best_i + 1) % 6], Color(1, 1, 0.7, 0.85), 2.0)
 	var center := HexMath.corners(cell_center(game.territory_center), HEX_SIZE * 0.35)
 	draw_colored_polygon(center, Color(1, 0.9, 0.3, 0.9))
 

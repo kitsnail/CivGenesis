@@ -74,3 +74,19 @@ func test_main_log_panel_has_background() -> void:
 	m.tech_panel.free()
 	m.victory_dialog.free()
 	m.free()
+
+
+func test_map_view_territory_boundary_edges() -> void:
+	var g := Game.new_game(data, 1)
+	var view := MapView.new()
+	view.setup(g)
+	var edges := view.territory_boundary_edges()
+	assert_true(edges.size() > 0)
+	var cells := Rules.territory_cells(g)
+	var inside := {}
+	for c in cells:
+		inside[c] = true
+	for e in edges:
+		assert_true(inside.has(e[0]))
+		assert_true(not inside.has(e[1]))
+	view.free()
