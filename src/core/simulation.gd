@@ -3,6 +3,8 @@ extends RefCounted
 ## Advances a Game by one tick. The order of phases is part of the game rules:
 ## produce -> eat -> starve/grow -> research -> inspirations -> unlocks -> events -> clamp -> time.
 
+const FOOD_JOBS := ["farmer", "hunter", "fisher", "gatherer"]
+
 
 static func tick(g: Game) -> void:
 	if g.victory:
@@ -49,8 +51,23 @@ static func _eat_and_grow(g: Game) -> void:
 	if g.resources["food"] >= g.population * 0.5 and g.population < housing:
 		var births := mini(maxi(1, floori(g.population * Rules.growth_rate(g))), housing - g.population)
 		g.population += births
-		var default_job: String = g.data.start_jobs[0]
-		g.jobs[default_job] = int(g.jobs.get(default_job, 0)) + births
+		assign_new_people(g, births)
+
+
+## Assign `n` new people to the first food job with spare capacity; if none, they stay idle.
+static func assign_new_people(g: Game, n: int) -> void:
+	var available := Rules.available_jobs(g)
+	for i in n:
+		var assigned := false
+		for job in FOOD_JOBS:
+			if not available.has(job):
+				continue
+			if int(g.jobs.get(job, 0)) < Rules.job_capacity(g, job):
+				g.jobs[job] = int(g.jobs.get(job, 0)) + 1
+				assigned = true
+				break
+		if not assigned:
+			pass
 
 
 ## Remove `n` people: idle first, then from jobs in reverse data order (specialists before gatherers).
@@ -139,8 +156,7 @@ static func apply_event(g: Game, e: Dictionary) -> void:
 	if fx.has("population"):
 		var added := int(fx["population"])
 		g.population += added
-		var default_job: String = g.data.start_jobs[0]
-		g.jobs[default_job] = int(g.jobs.get(default_job, 0)) + added
+		assign_new_people(g, added)
 	for stat in fx.get("stats", {}):
 		g.stats[stat] = float(g.stats.get(stat, 0.0)) + float(fx["stats"][stat])
 	g.add_log("【事件】%s：%s" % [e["name"], e.get("text", "")])
