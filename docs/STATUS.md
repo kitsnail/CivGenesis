@@ -7,15 +7,15 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1 MVP
 - **当前阶段：** EXECUTE
-- **当前任务：** T10（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T10-ui-panels.md`
-- **最近一次核对：** 2026-12-12，main = `d85cd95`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=47 failed=0` + `ALL TESTS PASSED`
+- **当前任务：** T11（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/mvp/T11-map-view-main.md`
+- **最近一次核对：** 2026-12-12，main = `a9f6291`（与 origin/main 一致），`git status` 干净，`bash scripts/test.sh` → `RESULT passed=51 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
 | 里程碑 | DESIGN | PLAN | EXECUTE | PLAYTEST | 修复轮次 | 状态 |
 |---|---|---|---|---|---|---|
-| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 9/11 | — 由 M1.5 的工具补测 | — | 🔄 |
+| M1 MVP | ✅（负责人） | ✅ 已验证 | 🔄 10/11 | — 由 M1.5 的工具补测 | — | 🔄 |
 | M1.5 试玩工具与体验 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1 / T10 UI 面板 | ✅ 完成，审查通过 | af6bae5（任务）/ 94eda15（合并）/ a9f6291（mark done） | 51 | 无头测试创建并刷新面板 |
 | 2026-12-12 | M1 / T09 存档系统 SaveSystem | ✅ 完成，审查通过 | 34cbcca（任务）/ 93748fd（合并）/ d85cd95（mark done） | 47 | 二进制存档往返 + 未来 50 回合一致 |
 | 2026-12-12 | M1 / T08 自动玩家 AutoPlayer 与平衡测试 | ✅ 完成，审查通过 | 03e24ba（任务）/ 8da086e（合并）/ 11c9ee0（mark done） | 44 | 种子 1–5 回合数与计划完全一致 |
 | 2026-12-12 | M1 / T07 回合模拟 Simulation | ✅ 完成，审查通过 | 9f098be（任务）/ 95a9ef6（合并）/ 84c5f16（mark done） | 43 | 100 回合确定性验证通过 |
