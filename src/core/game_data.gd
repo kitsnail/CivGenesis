@@ -87,6 +87,9 @@ func _validate() -> void:
 		for t in buildings[b_id].get("terrains", []):
 			if not terrain_index.has(t):
 				errors.append("building %s: unknown terrain %s" % [b_id, t])
+		for j in buildings[b_id].get("effects", {}).get("job_capacity_bonus", {}):
+			if not jobs.has(j):
+				errors.append("building %s: job_capacity_bonus for unknown job %s" % [b_id, j])
 	for era in eras:
 		if not techs.has(era.get("advance_tech", "")):
 			errors.append("era %s: unknown advance_tech" % era.get("id", "?"))
@@ -111,6 +114,9 @@ func _validate() -> void:
 		for j in fx.get("job_bonus", {}):
 			if not jobs.has(j):
 				errors.append("tech %s: job_bonus for unknown job %s" % [tech_id, j])
+		for j in fx.get("job_capacity_bonus", {}):
+			if not jobs.has(j):
+				errors.append("tech %s: job_capacity_bonus for unknown job %s" % [tech_id, j])
 	for e in events:
 		for key in ["requires_tech", "forbids_tech"]:
 			var ref: String = e.get(key, "")
