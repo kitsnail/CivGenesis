@@ -22,7 +22,7 @@
 | T04 | [地图生成 WorldMap](T04-world-map.md) | T02, T03 | 18 | ✅ 完成 | 0df7220 |
 | T05 | [游戏状态 Game](T05-game-state.md) | T04 | 22 | ✅ 完成 | 1e918ae |
 | T06 | [规则计算 Rules 与玩家指令 Actions](T06-rules-actions.md) | T05 | 31 | ✅ 完成 | 8be91ba |
-| T07 | [回合模拟 Simulation](T07-simulation.md) | T06 | 43 | ⬜ 待办 | |
+| T07 | [回合模拟 Simulation](T07-simulation.md) | T06 | 43 | ✅ 完成 | 9f098be |
 | T08 | [自动玩家与平衡测试](T08-auto-player-balance.md) | T07 | 44 | ⬜ 待办 | |
 | T09 | [存档系统 SaveSystem](T09-save-system.md) | T08 | 47 | ⬜ 待办 | |
 | T10 | [UI 面板](T10-ui-panels.md) | T09 | 51 | ⬜ 待办 | |
