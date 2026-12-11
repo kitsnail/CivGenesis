@@ -16,7 +16,7 @@
 
 | # | 任务 | 依赖 | 完成后测试数 | 状态 | 提交 |
 |---|---|---|---|---|---|
-| T01 | [项目骨架与测试运行器](T01-scaffold-test-runner.md) | — | 2 | ⬜ 待办 | |
+| T01 | [项目骨架与测试运行器](T01-scaffold-test-runner.md) | — | 2 | ✅ 完成 | 91ba3c7 |
 | T02 | [六边形坐标数学 HexMath](T02-hex-math.md) | T01 | 7 | ⬜ 待办 | |
 | T03 | [内容数据与加载校验 GameData](T03-game-data.md) | T01 | 12 | ⬜ 待办 | |
 | T04 | [地图生成 WorldMap](T04-world-map.md) | T02, T03 | 18 | ⬜ 待办 | |
