@@ -3,7 +3,22 @@ extends RefCounted
 ## Advances a Game by one tick. The order of phases is part of the game rules:
 ## produce -> eat -> starve/grow -> research -> inspirations -> unlocks -> events -> clamp -> time.
 
-const FOOD_JOBS := ["farmer", "hunter", "fisher", "gatherer"]
+## Food jobs are derived from data: any job whose `produces` has food > 0,
+## ordered by food output descending (ties broken by id). No job ids are hardcoded here.
+static func food_jobs(g: Game) -> Array[String]:
+	var ids: Array[String] = []
+	for job_id in g.data.jobs:
+		var produces: Dictionary = g.data.jobs[job_id].get("produces", {})
+		if float(produces.get("food", 0.0)) > 0.0:
+			ids.append(str(job_id))
+	ids.sort_custom(func(a: String, b: String) -> bool:
+		var fa := float(g.data.jobs[a].get("produces", {}).get("food", 0.0))
+		var fb := float(g.data.jobs[b].get("produces", {}).get("food", 0.0))
+		if fa != fb:
+			return fa > fb
+		return a < b
+	)
+	return ids
 
 
 static func tick(g: Game) -> void:
@@ -57,9 +72,10 @@ static func _eat_and_grow(g: Game) -> void:
 ## Assign `n` new people to the first food job with spare capacity; if none, they stay idle.
 static func assign_new_people(g: Game, n: int) -> void:
 	var available := Rules.available_jobs(g)
+	var food_ids := food_jobs(g)
 	for i in n:
 		var assigned := false
-		for job in FOOD_JOBS:
+		for job in food_ids:
 			if not available.has(job):
 				continue
 			if int(g.jobs.get(job, 0)) < Rules.job_capacity(g, job):
