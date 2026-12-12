@@ -7,9 +7,9 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1.5 试玩工具与体验
 - **当前阶段：** FIX-PLAN（第 1 轮修复）→ EXECUTE
-- **当前任务：** fix1 T01 expand 机器人食物目标 0.9（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest-fix1/T01-expand-food-target.md`
-- **最近一次核对：** 2026-12-12，main = `2227e79`（与 origin/main 一致），`git status` 干净；`python3 -I tools/verify_plan.py docs/plans/m1.5-playtest-fix1` → `PLAN VERIFIED`；`bash scripts/test.sh` → `RESULT passed=64 failed=0` + `ALL TESTS PASSED`
+- **当前任务：** fix1 T02 全量验证与第 2 轮试玩报告（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/m1.5-playtest-fix1/T02-verify-playtest.md`
+- **最近一次核对：** 2026-12-12，main = `c3b526d`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=65 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1.5-fix1 / T01 expand 食物目标 0.9 | ✅ 完成，审查通过 | e771ea3（任务）/ 5c32d43（合并）/ c3b526d（mark done） | 65 | 先红后绿；只改 need_food 一行 |
 | 2026-12-12 | M1.5-fix1 / 计划 | ✅ 完成，门禁通过 | f0e7d06（计划）/ 2227e79（合并） | 64 | 2 个任务；verify_plan → PLAN VERIFIED |
 | 2026-12-12 | M1.5-fix1 / 设计 | ✅ 完成 | 6ecde85（设计）/ 04ddabb（合并） | 64 | SPEC：ExpandBot 食物目标 population×0.9；ADR-0005；预期 Q5=70% |
 | 2026-12-12 | M1.5 / T09 全量验证 | ✅ 完成，审查通过 | dd58d62（报告）/ 8ffa13e（合并）/ 32db00e（mark done） | 64 + 冒烟 + 试玩 | 40 局 0 违例；Q5 expand 饥荒 0% 未达标 |
