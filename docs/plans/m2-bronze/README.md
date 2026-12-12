@@ -21,7 +21,7 @@
 | T03 | [多聚落状态与领地](T03-settlements-territory.md) | T02 | 79 | ✅ 完成 | 76ef125 |
 | T04 | [道路连通](T04-roads.md) | T03 | 83 | ✅ 完成 | f072c13 |
 | T05 | [贸易收入](T05-trade.md) | T04 | 86 | ✅ 完成 | fec5fd8 |
-| T06 | [伟人](T06-great-people.md) | T05 | 90 | ⬜ 待办 | |
+| T06 | [伟人](T06-great-people.md) | T05 | 90 | ✅ 完成 | 8c03c36 |
 | T07 | [青铜胜利文案](T07-bronze-victory.md) | T06 | 90 | ⬜ 待办 | |
 | T08 | [机器人适配](T08-bots-bronze.md) | T03–T06 | 95 | ⬜ 待办 | |
 | T09 | [UI 多聚落/道路/伟人](T09-ui-bronze.md) | T06 | 100 | ⬜ 待办 | |
