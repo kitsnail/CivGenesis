@@ -7,6 +7,22 @@ func _game() -> Game:
 	return Game.new_game(data, 1)
 
 
+func _find_settlement_site(g: Game) -> Vector2i:
+	var home := Vector2i(int(g.settlements[0]["x"]), int(g.settlements[0]["y"]))
+	for y in g.map.height:
+		for x in g.map.width:
+			var cell := Vector2i(x, y)
+			if g.map.is_land(cell) and HexMath.distance(home, cell) == 4:
+				var blocked := false
+				for b in g.buildings:
+					if b["x"] == cell.x and b["y"] == cell.y:
+						blocked = true
+						break
+				if not blocked:
+					return cell
+	return Vector2i(-1, -1)
+
+
 func test_base_values() -> void:
 	var g := _game()
 	assert_eq(Rules.housing(g), Rules.BASE_HOUSING)
@@ -15,6 +31,7 @@ func test_base_values() -> void:
 	assert_eq(Rules.territory_cells(g).size(), 19)
 	assert_eq(Rules.available_jobs(g), ["gatherer"] as Array[String])
 	assert_eq(Rules.available_buildings(g).size(), 0)
+	assert_eq(Rules.settlement_limit(g), 1)
 
 
 func test_effects_from_techs_and_buildings() -> void:
@@ -105,6 +122,75 @@ func test_build_outside_territory_and_limit() -> void:
 		if c != g.territory_center and Actions.can_build(g, "campfire", c) != "地形不适合":
 			assert_eq(Actions.build(g, "campfire", c), "已达到数量上限")
 			return
+
+
+func test_settlement_limit_from_techs() -> void:
+	var g := _game()
+	assert_eq(Rules.settlement_limit(g), 1)
+	g.techs.assign(["writing", "settlement"])
+	assert_eq(Rules.settlement_limit(g), 2)
+	g.techs.assign(["writing", "settlement", "city"])
+	assert_eq(Rules.settlement_limit(g), 3)
+
+
+func test_territory_union_of_settlements() -> void:
+	var g := _game()
+	g.techs.assign(["writing", "settlement"])
+	g.resources["wood"] = 30.0
+	g.resources["stone"] = 20.0
+	var site := _find_settlement_site(g)
+	assert_eq(Actions.found_settlement(g, site), "")
+	var cells := Rules.territory_cells(g)
+	assert_true(cells.size() > 19)
+	assert_true(cells.has(g.territory_center))
+	assert_true(cells.has(site))
+
+
+func test_found_settlement_success_and_cost() -> void:
+	var g := _game()
+	g.techs.assign(["writing", "settlement"])
+	g.resources["wood"] = 30.0
+	g.resources["stone"] = 20.0
+	assert_eq(Rules.sum_effect_entry(g, "settlement_cost", "wood"), 30.0)
+	assert_eq(Rules.sum_effect_entry(g, "settlement_cost", "stone"), 20.0)
+	var site := _find_settlement_site(g)
+	assert_eq(Actions.found_settlement(g, site), "")
+	assert_eq(g.settlements.size(), 2)
+	assert_eq(g.settlements[1]["id"], "settlement_1")
+	assert_eq(g.resources["wood"], 0.0)
+	assert_eq(g.resources["stone"], 0.0)
+
+
+func test_found_settlement_limit() -> void:
+	var g := _game()
+	assert_eq(Actions.found_settlement(g, g.territory_center), "聚落数量已达上限")
+
+
+func test_found_settlement_requires_distance_four() -> void:
+	var g := _game()
+	g.techs.assign(["writing", "settlement"])
+	g.resources["wood"] = 30.0
+	g.resources["stone"] = 20.0
+	assert_eq(Actions.found_settlement(g, g.territory_center), "新聚落必须距已有聚落恰好 4 格")
+
+
+func test_found_settlement_land_and_building_checks() -> void:
+	var g := _game()
+	g.techs.assign(["writing", "settlement"])
+	g.resources["wood"] = 30.0
+	g.resources["stone"] = 20.0
+	var water := Vector2i(-1, -1)
+	for y in g.map.height:
+		for x in g.map.width:
+			var c := Vector2i(x, y)
+			if not g.map.is_land(c):
+				water = c
+				break
+		if water.x >= 0:
+			break
+	assert_eq(Actions.found_settlement(g, water), "只能在陆地上建立聚落")
+	g.buildings.append({"id": "campfire", "x": g.territory_center.x, "y": g.territory_center.y})
+	assert_eq(Actions.found_settlement(g, g.territory_center), "该地块已有建筑")
 
 
 func test_unknown_job_capacity_bonus_detected() -> void:

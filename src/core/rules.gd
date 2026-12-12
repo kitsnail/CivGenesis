@@ -58,8 +58,22 @@ static func territory_radius(g: Game) -> int:
 	return Game.BASE_TERRITORY_RADIUS + int(sum_effect(g, "territory_radius"))
 
 
+## Union of the territory around every settlement (deduplicated).
 static func territory_cells(g: Game) -> Array[Vector2i]:
-	return g.map.cells_in_radius(g.territory_center, territory_radius(g))
+	var out: Array[Vector2i] = []
+	var seen := {}
+	var radius := territory_radius(g)
+	for s in g.settlements:
+		var center := Vector2i(int(s["x"]), int(s["y"]))
+		for c in g.map.cells_in_radius(center, radius):
+			if not seen.has(c):
+				seen[c] = true
+				out.append(c)
+	return out
+
+
+static func settlement_limit(g: Game) -> int:
+	return 1 + int(sum_effect(g, "settlement_limit"))
 
 
 static func count_buildings(g: Game, building_id: String) -> int:

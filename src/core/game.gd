@@ -29,6 +29,7 @@ var research_progress: Dictionary = {}  # tech id -> float
 var stats: Dictionary = {}              # counters used by inspirations, e.g. "hunt_total"
 var inspired: Array[String] = []        # tech ids whose inspiration already fired
 var territory_center := Vector2i.ZERO
+var settlements: Array = []             # Array of {"id": String, "x": int, "y": int}
 var victory: bool = false
 var log_lines: Array[String] = []
 
@@ -46,6 +47,7 @@ static func new_game(p_data: GameData, p_seed: int) -> Game:
 	g.population = START_POPULATION
 	g.jobs = {p_data.start_jobs[0]: START_POPULATION}
 	g.territory_center = g.map.find_start_cell()
+	g.settlements = [{"id": "home", "x": g.territory_center.x, "y": g.territory_center.y}]
 	g.add_log("一个十人的部落在这片土地上落脚。")
 	return g
 
@@ -89,12 +91,14 @@ func to_dict() -> Dictionary:
 		"current_research": current_research, "research_progress": research_progress.duplicate(),
 		"stats": stats.duplicate(), "inspired": inspired.duplicate(),
 		"territory_center": [territory_center.x, territory_center.y],
+		"settlements": settlements.duplicate(true),
 		"victory": victory, "log_lines": log_lines.duplicate(),
 		"rng_state": str(rng.state),  # string: JSON numbers lose 64-bit precision
 	}
 
 
 ## Inverse of to_dict(). JSON turns ints into floats, so convert back explicitly.
+## Old saves without settlements get a home settlement.
 static func from_dict(p_data: GameData, d: Dictionary) -> Game:
 	var g := Game.new()
 	g.data = p_data
@@ -124,6 +128,12 @@ static func from_dict(p_data: GameData, d: Dictionary) -> Game:
 		g.stats[k] = float(d["stats"][k])
 	g.inspired.assign(d["inspired"])
 	g.territory_center = Vector2i(int(d["territory_center"][0]), int(d["territory_center"][1]))
+	g.settlements = []
+	if d.has("settlements"):
+		for s in d["settlements"]:
+			g.settlements.append({"id": s["id"], "x": int(s["x"]), "y": int(s["y"])})
+	else:
+		g.settlements.append({"id": "home", "x": g.territory_center.x, "y": g.territory_center.y})
 	g.victory = bool(d["victory"])
 	g.log_lines.assign(d["log_lines"])
 	g.rng.state = int(d["rng_state"])
