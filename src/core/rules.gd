@@ -10,13 +10,15 @@ const KNOWLEDGE_PER_PERSON := 0.1
 const UNLIMITED := 999999
 
 
-## Sum of a numeric effect key over unlocked techs and built buildings.
+## Sum of a numeric effect key over unlocked techs, built buildings and great people.
 static func sum_effect(g: Game, key: String) -> float:
 	var total := 0.0
 	for t in g.techs:
 		total += float(g.data.techs[t].get("effects", {}).get(key, 0.0))
 	for b in g.buildings:
 		total += float(g.data.buildings[b["id"]].get("effects", {}).get(key, 0.0))
+	for gp in g.great_people:
+		total += float(g.data.great_people[gp].get("effects", {}).get(key, 0.0))
 	return total
 
 
@@ -27,6 +29,8 @@ static func sum_effect_entry(g: Game, key: String, entry: String) -> float:
 		total += float(g.data.techs[t].get("effects", {}).get(key, {}).get(entry, 0.0))
 	for b in g.buildings:
 		total += float(g.data.buildings[b["id"]].get("effects", {}).get(key, {}).get(entry, 0.0))
+	for gp in g.great_people:
+		total += float(g.data.great_people[gp].get("effects", {}).get(key, {}).get(entry, 0.0))
 	return total
 
 
@@ -153,7 +157,7 @@ static func trade_income(g: Game) -> Dictionary:
 
 
 ## Max workers that can be productive in a job (limited by terrain tiles or buildings,
-## plus any job_capacity_bonus from techs/buildings).
+## plus any job_capacity_bonus from techs/buildings/great people).
 static func job_capacity(g: Game, job_id: String) -> int:
 	var job: Dictionary = g.data.jobs[job_id]
 	var building: String = job.get("building", "")
