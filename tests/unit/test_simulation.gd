@@ -79,10 +79,10 @@ func test_era_advances_on_agriculture() -> void:
 	assert_eq(g.year, -12000 + 10, "agricultural era: 10 years per tick")
 
 
-func test_victory_on_writing_stops_time() -> void:
+func test_victory_on_bronze_city_stops_time() -> void:
 	var g := _game()
-	g.techs.assign(data.tech_order.filter(func(t): return t != "writing"))
-	g.research_progress["writing"] = 1200.0
+	g.techs.assign(data.tech_order.filter(func(t): return t != "bronze_city"))
+	g.research_progress["bronze_city"] = 1000.0
 	Simulation._unlock_completed(g)
 	assert_true(g.victory)
 	var year := g.year

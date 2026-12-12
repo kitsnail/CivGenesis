@@ -6,6 +6,10 @@
     {"id": "granary",       "name": "粮仓",   "cost": {"wood": 20, "stone": 20}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"storage": {"food": 200}}},
     {"id": "farm",          "name": "农田",   "cost": {"wood": 10},              "terrains": ["plains", "grassland"], "limit": 0, "effects": {}},
     {"id": "pasture",       "name": "牧场",   "cost": {"wood": 20},              "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"produce": {"food": 3.0}}},
-    {"id": "brick_house",   "name": "泥砖房", "cost": {"wood": 10, "stone": 15}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"housing": 10}}
+    {"id": "brick_house",   "name": "泥砖房", "cost": {"wood": 10, "stone": 15}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"housing": 10}},
+    {"id": "bronze_workshop", "name": "青铜工坊", "cost": {"wood": 20, "stone": 30}, "terrains": ["plains", "grassland", "hills"], "limit": 0, "effects": {"job_bonus": {"stonecutter": 0.2}}},
+    {"id": "city",          "name": "城市",   "cost": {"wood": 40, "stone": 50}, "terrains": ["plains", "grassland"], "limit": 1, "effects": {"housing": 20, "growth_bonus": 0.02, "storage": {"food": 100}}},
+    {"id": "road",          "name": "道路",   "cost": {"wood": 5, "stone": 5},   "terrains": ["plains", "grassland", "hills"], "limit": 0, "road": true, "effects": {}},
+    {"id": "market",        "name": "集市",   "cost": {"wood": 20, "stone": 10}, "terrains": ["plains", "grassland"], "limit": 0, "effects": {"trade_bonus": 0.25}}
   ]
 }
