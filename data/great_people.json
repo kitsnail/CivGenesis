@@ -1,0 +1,8 @@
+{
+  "great_people": [
+    {"id": "architect", "name": "建筑师", "unlock_tech": "great_people",
+     "desc": "设计城市与道路，住房与人口增长提高。", "effects": {"housing": 5, "growth_bonus": 0.01}},
+    {"id": "merchant", "name": "商人", "unlock_tech": "trade",
+     "desc": "组织聚落间贸易，贸易收益提高。", "effects": {"trade_bonus": 0.5}}
+  ]
+}

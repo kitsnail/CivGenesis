@@ -9,6 +9,8 @@
     {"id": "sickness", "name": "疾病", "chance": 0.02, "requires_tech": "", "forbids_tech": "",
      "text": "一场疾病在部落中蔓延。", "effects": {"population_fraction": -0.1}},
     {"id": "wandering_family", "name": "流浪的家族", "chance": 0.03, "requires_tech": "fire", "forbids_tech": "",
-     "text": "被篝火吸引，一个流浪家族加入了部落。", "effects": {"population": 3}}
+     "text": "被篝火吸引，一个流浪家族加入了部落。", "effects": {"population": 3}},
+    {"id": "trade_caravan", "name": "商队来访", "chance": 0.03, "requires_tech": "trade", "forbids_tech": "",
+     "text": "一支商队带来了货物与消息。", "effects": {"resources": {"food": 20, "wood": 10}}}
   ]
 }

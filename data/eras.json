@@ -1,8 +1,9 @@
 {
   "eras": [
     {"id": "primitive",    "name": "原始时代", "years_per_tick": 20, "advance_tech": "agriculture"},
-    {"id": "agricultural", "name": "农业时代", "years_per_tick": 10, "advance_tech": "writing"}
+    {"id": "agricultural", "name": "农业时代", "years_per_tick": 10, "advance_tech": "writing"},
+    {"id": "bronze",       "name": "青铜时代", "years_per_tick": 8,  "advance_tech": "bronze_city"}
   ],
   "start_year": -12000,
-  "victory_tech": "writing"
+  "victory_tech": "bronze_city"
 }
