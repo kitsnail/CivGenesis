@@ -7,9 +7,9 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M1.5 试玩工具与体验
 - **当前阶段：** FIX-PLAN（第 1 轮修复）
-- **当前任务：** M1.5-fix1 SPEC（Q5 未达标）
-- **下一步动作：** 派发设计者编写 `docs/plans/m1.5-playtest-fix1/SPEC.md`（依据 `docs/playtests/m1.5-1.md` 中 Q5：expand 饥荒种子比例 0% < 50%）
-- **最近一次核对：** 2026-12-12，main = `32db00e`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=64 failed=0` + `ALL TESTS PASSED`；`bash scripts/smoke.sh` → `SMOKE PASSED`；试玩报告 Q1–Q4/Q6–Q9 达标，Q5 未达标
+- **当前任务：** M1.5-fix1 任务计划（尚未开始）
+- **下一步动作：** 派发规划者把 `docs/plans/m1.5-playtest-fix1/SPEC.md` 变成可执行任务计划
+- **最近一次核对：** 2026-12-12，main = `04ddabb`（与 origin/main 一致），`git status` 干净；`docs/plans/m1.5-playtest-fix1/SPEC.md` 存在；`bash scripts/test.sh` → `RESULT passed=64 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M1.5-fix1 / 设计 | ✅ 完成 | 6ecde85（设计）/ 04ddabb（合并） | 64 | SPEC：ExpandBot 食物目标 population×0.9；ADR-0005；预期 Q5=70% |
 | 2026-12-12 | M1.5 / T09 全量验证 | ✅ 完成，审查通过 | dd58d62（报告）/ 8ffa13e（合并）/ 32db00e（mark done） | 64 + 冒烟 + 试玩 | 40 局 0 违例；Q5 expand 饥荒 0% 未达标 |
 | 2026-12-12 | M1.5 / T08 B8 下一个目标提示 | ✅ 完成，审查通过 | f717f62（任务）/ 986b0c0（合并）/ 79657ad（mark done） | 64 | 只读提示；冒烟通过 |
 | 2026-12-12 | M1.5 / T07 B4 领地边界线 | ✅ 完成，审查通过 | d21b931（任务）/ cfd2d19（合并）/ 421f392（mark done） | 63 | 外边界线；冒烟通过 |
