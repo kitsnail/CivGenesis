@@ -20,7 +20,7 @@
 | T02 | [GameData 伟人加载与校验](T02-great-people-data.md) | T01 | 70 | ✅ 完成 | 5f8c663 |
 | T03 | [多聚落状态与领地](T03-settlements-territory.md) | T02 | 79 | ✅ 完成 | 76ef125 |
 | T04 | [道路连通](T04-roads.md) | T03 | 83 | ✅ 完成 | f072c13 |
-| T05 | [贸易收入](T05-trade.md) | T04 | 86 | ⬜ 待办 | |
+| T05 | [贸易收入](T05-trade.md) | T04 | 86 | ✅ 完成 | fec5fd8 |
 | T06 | [伟人](T06-great-people.md) | T05 | 90 | ⬜ 待办 | |
 | T07 | [青铜胜利文案](T07-bronze-victory.md) | T06 | 90 | ⬜ 待办 | |
 | T08 | [机器人适配](T08-bots-bronze.md) | T03–T06 | 95 | ⬜ 待办 | |
