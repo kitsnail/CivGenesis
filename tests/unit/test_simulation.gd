@@ -85,6 +85,7 @@ func test_victory_on_bronze_city_stops_time() -> void:
 	g.research_progress["bronze_city"] = 1000.0
 	Simulation._unlock_completed(g)
 	assert_true(g.victory)
+	assert_true(g.log_lines[-1].contains("青铜城市"), g.log_lines[-1])
 	var year := g.year
 	Simulation.tick(g)
 	assert_eq(g.year, year, "no ticks after victory")
