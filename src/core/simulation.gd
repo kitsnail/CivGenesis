@@ -134,6 +134,12 @@ static func _unlock_completed(g: Game) -> void:
 		if g.current_research == tech_id:
 			g.current_research = ""
 		g.add_log("【科技】掌握了「%s」。" % g.data.techs[tech_id]["name"])
+		# Great people become available when their unlocking tech is learned.
+		for gp_id in g.data.great_people_order:
+			var gp: Dictionary = g.data.great_people[gp_id]
+			if gp.get("unlock_tech", "") == tech_id and not g.great_people.has(gp_id):
+				g.great_people.append(gp_id)
+				g.add_log("【伟人】%s加入了文明。" % gp["name"])
 		var era: Dictionary = g.era_data()
 		var idx := g.data.era_index(g.era)
 		if era["advance_tech"] == tech_id and idx + 1 < g.data.eras.size():

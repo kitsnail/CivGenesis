@@ -36,6 +36,7 @@ func test_new_game_has_home_settlement() -> void:
 	assert_eq(g.settlements[0]["id"], "home")
 	assert_eq(g.settlements[0]["x"], g.territory_center.x)
 	assert_eq(g.settlements[0]["y"], g.territory_center.y)
+	assert_eq(g.great_people.size(), 0)
 
 
 func test_format_year() -> void:
@@ -63,16 +64,18 @@ func test_dict_round_trip_in_memory() -> void:
 	assert_eq(copy.rng.randf(), g.rng.randf(), "rng state restored")
 
 
-func test_round_trip_preserves_settlements() -> void:
+func test_round_trip_preserves_settlements_and_great_people() -> void:
 	var g := Game.new_game(data, 3)
 	g.techs.assign(["writing", "settlement"])
 	g.resources["wood"] = 30.0
 	g.resources["stone"] = 20.0
 	var site := _find_settlement_site(g)
 	assert_eq(Actions.found_settlement(g, site), "")
+	g.great_people.append("architect")
 	var copy := Game.from_dict(data, g.to_dict())
 	assert_eq(copy.to_dict(), g.to_dict())
 	assert_eq(copy.settlements.size(), 2)
+	assert_eq(copy.great_people, ["architect"] as Array[String])
 
 
 func test_from_dict_old_save_defaults_home() -> void:
@@ -85,3 +88,4 @@ func test_from_dict_old_save_defaults_home() -> void:
 	assert_eq(copy.settlements[0]["id"], "home")
 	assert_eq(copy.settlements[0]["x"], copy.territory_center.x)
 	assert_eq(copy.settlements[0]["y"], copy.territory_center.y)
+	assert_eq(copy.great_people.size(), 0)
