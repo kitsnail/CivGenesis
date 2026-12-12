@@ -145,6 +145,13 @@ static func road_path(g: Game, a: Vector2i, b: Vector2i) -> Array[Vector2i]:
 	return path
 
 
+## Trade income per tick from every connected settlement pair.
+static func trade_income(g: Game) -> Dictionary:
+	var pairs := connected_settlement_pairs(g)
+	var mult := 1.0 + sum_effect(g, "trade_bonus")
+	return {"food": pairs * 2.0 * mult, "wood": pairs * 1.0 * mult}
+
+
 ## Max workers that can be productive in a job (limited by terrain tiles or buildings,
 ## plus any job_capacity_bonus from techs/buildings).
 static func job_capacity(g: Game, job_id: String) -> int:
@@ -210,6 +217,9 @@ static func production_per_tick(g: Game) -> Dictionary:
 		var produce: Dictionary = g.data.buildings[b["id"]].get("effects", {}).get("produce", {})
 		for res in produce:
 			out[res] += float(produce[res])
+	var trade := trade_income(g)
+	out["food"] += float(trade["food"])
+	out["wood"] += float(trade["wood"])
 	out["knowledge"] = (out["knowledge"] + g.population * KNOWLEDGE_PER_PERSON) * knowledge_multiplier(g)
 	return out
 
