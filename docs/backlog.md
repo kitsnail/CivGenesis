@@ -26,6 +26,16 @@
 | B13 | 现有机器人不支持建立聚落、铺路、集市/城市 | `AutoPlayer`、`src/core/bots/*` 只处理旧建筑与科技 | → M2：加入 `found_settlement`、`road`/`market`/`city` 指令 |
 | B14 | Q3 原型仅 24，阈值 25，余量 1 回合 | `/tmp` 原型 `playtest`（种子 1–10） | → M2：PLAYTEST 复核；超限时只调 JSON 花费/灵感，不改测试上下限 |
 
+## M3 相关待办（→ M3）
+
+| # | 问题 | 证据 / 来源 | 建议 |
+|---|---|---|---|
+| B15 | 文化资源不在旧存档与旧代码资源列表中 | GDD §5.4、`GameData.RESOURCES` | → M3：`GameData.RESOURCES` 加入 `culture`；`Game.from_dict` 对旧存档补 0.0 |
+| B16 | UI 不显示文化、奇迹建筑 | `src/ui/top_bar.gd`、`src/ui/map_view.gd` | → M3：状态栏加「文化 N」；地图给奇迹建筑金色标记 |
+| B17 | 机器人不使用艺术家、剧场与奇迹建筑 | `AutoPlayer`、`src/core/bots/*` | → M3：专家列表加 `artist`，建造顺序加 `theater` 与奇迹建筑 |
+| B18 | 5 个时代下 Q4 阈值收紧为 0.40，Q9 需调整 | AUTONOMOUS §6、M2 实测 | → M3：PLAYTEST 复核；Q9 调整为 25–45 分钟（ADR-0007）；Q4 超限时按 ADR-0007 处理 |
+| B19 | 邻居部落只以事件出现，无 AI/地图实体 | GDD §10「不做多文明 AI」 | → M3：事件 `neighbor_trade` / `neighbor_raid`；城堡抵抗袭扰 |
+
 ## 人工验收反馈
 
 （项目完成后，负责人按 T12 清单填写）
