@@ -6,10 +6,10 @@
 
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M2 青铜时代与城市
-- **当前阶段：** DESIGN
-- **当前任务：** M2 SPEC（尚未开始）
-- **下一步动作：** 派发设计者编写 `docs/plans/m2-bronze/SPEC.md`
-- **最近一次核对：** 2026-12-12，main = `f5a5532`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=65 failed=0` + `ALL TESTS PASSED`；`bash scripts/smoke.sh` → `SMOKE PASSED`；`docs/playtests/m1.5-2.md` Q1–Q9 全部 ✅（Q5 expand 70%）
+- **当前阶段：** PLAN
+- **当前任务：** M2 任务计划（尚未开始）
+- **下一步动作：** 派发规划者把 `docs/plans/m2-bronze/SPEC.md` 变成可执行任务计划
+- **最近一次核对：** 2026-12-12，main = `4cdc3d2`（与 origin/main 一致），`git status` 干净；`docs/plans/m2-bronze/SPEC.md` 存在；`bash scripts/test.sh` → `RESULT passed=65 failed=0` + `ALL TESTS PASSED`
 
 ## 里程碑进度
 
@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | M1 MVP | ✅（负责人） | ✅ 已验证 | ✅ 11/11 | — 由 M1.5 的工具补测 | — | ✅ 完成 |
 | M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | ✅ 9/9 | 第 1 轮 Q5 未达标 → 第 2 轮全部达标 | 1/2 | ✅ 完成 |
-| M2 青铜时代与城市 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | 🔄 进行中 |
+| M2 青铜时代与城市 | ✅ | ⬜ | ⬜ | ⬜ | 0/2 | 🔄 进行中 |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M4 工业到信息时代 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M5 发布 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M2 / 设计 | ✅ 完成 | c9eb915（设计）/ 4cdc3d2（合并） | 65 | SPEC、GDD、ADR-0006、backlog |
 | 2026-12-12 | M1.5-fix1 / T02 全量验证与第 2 轮试玩 | ✅ 完成，审查通过 | b9a38c1（报告）/ 652fb8b（合并）/ f5a5532（mark done） | 65 + 冒烟 + 试玩 | Q5 expand 70%；Q1–Q9 全部 ✅ |
 | 2026-12-12 | M1.5-fix1 / T01 expand 食物目标 0.9 | ✅ 完成，审查通过 | e771ea3（任务）/ 5c32d43（合并）/ c3b526d（mark done） | 65 | 先红后绿；只改 need_food 一行 |
 | 2026-12-12 | M1.5-fix1 / 计划 | ✅ 完成，门禁通过 | f0e7d06（计划）/ 2227e79（合并） | 64 | 2 个任务；verify_plan → PLAN VERIFIED |
