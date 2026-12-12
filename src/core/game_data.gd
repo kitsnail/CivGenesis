@@ -4,7 +4,8 @@ extends RefCounted
 ## Use GameData.load_from_dir("res://data") in the game; tests may use from_raw().
 ## After loading, check `errors` – it must be empty for valid content.
 
-const FILES := ["terrain", "eras", "jobs", "buildings", "techs", "events"]
+const FILES := ["terrain", "eras", "jobs", "buildings", "techs", "events", "great_people"]
+const RESOURCES := ["food", "wood", "stone", "knowledge"]
 
 var terrains: Array = []          # Array of terrain dicts, index == terrain id byte in WorldMap
 var terrain_index: Dictionary = {} # terrain id String -> int index
@@ -17,6 +18,8 @@ var buildings: Dictionary = {}     # id -> dict
 var techs: Dictionary = {}         # id -> dict
 var tech_order: Array[String] = [] # tech ids in file order (for UI)
 var events: Array = []
+var great_people: Dictionary = {}  # id -> dict
+var great_people_order: Array[String] = [] # ids in file order
 var errors: Array[String] = []
 
 
@@ -40,9 +43,12 @@ static func load_from_dir(dir: String) -> GameData:
 
 
 ## Build from already-parsed JSON dictionaries keyed by file name (see FILES).
+## `great_people` is optional here so minimal test fixtures stay valid.
 static func from_raw(raw: Dictionary) -> GameData:
 	var d := GameData.new()
 	for name in FILES:
+		if name == "great_people":
+			continue
 		if not raw.has(name):
 			d.errors.append("missing data file: %s" % name)
 			return d
@@ -61,6 +67,10 @@ static func from_raw(raw: Dictionary) -> GameData:
 		d.techs[t["id"]] = t
 		d.tech_order.append(t["id"])
 	d.events = raw["events"].get("events", [])
+	if raw.has("great_people"):
+		for gp in raw["great_people"].get("great_people", []):
+			d.great_people[gp["id"]] = gp
+			d.great_people_order.append(gp["id"])
 	d._validate()
 	return d
 
@@ -90,6 +100,7 @@ func _validate() -> void:
 		for j in buildings[b_id].get("effects", {}).get("job_capacity_bonus", {}):
 			if not jobs.has(j):
 				errors.append("building %s: job_capacity_bonus for unknown job %s" % [b_id, j])
+		_validate_effects(buildings[b_id].get("effects", {}), "building %s" % b_id)
 	for era in eras:
 		if not techs.has(era.get("advance_tech", "")):
 			errors.append("era %s: unknown advance_tech" % era.get("id", "?"))
@@ -117,12 +128,41 @@ func _validate() -> void:
 		for j in fx.get("job_capacity_bonus", {}):
 			if not jobs.has(j):
 				errors.append("tech %s: job_capacity_bonus for unknown job %s" % [tech_id, j])
+		_validate_effects(fx, "tech %s" % tech_id)
+	for gp_id in great_people_order:
+		var gp: Dictionary = great_people[gp_id]
+		var unlock: String = gp.get("unlock_tech", "")
+		if not techs.has(unlock):
+			errors.append("great person %s: unknown unlock_tech %s" % [gp_id, unlock])
+		var fx: Dictionary = gp.get("effects", {})
+		for j in fx.get("job_bonus", {}):
+			if not jobs.has(j):
+				errors.append("great person %s: job_bonus for unknown job %s" % [gp_id, j])
+		for j in fx.get("job_capacity_bonus", {}):
+			if not jobs.has(j):
+				errors.append("great person %s: job_capacity_bonus for unknown job %s" % [gp_id, j])
+		_validate_effects(fx, "great person %s" % gp_id)
 	for e in events:
 		for key in ["requires_tech", "forbids_tech"]:
 			var ref: String = e.get(key, "")
 			if ref != "" and not techs.has(ref):
 				errors.append("event %s: %s unknown tech %s" % [e.get("id", "?"), key, ref])
 	_check_cycles()
+
+
+## Validate the new M2 effect keys: settlement_limit, settlement_cost, trade_bonus.
+func _validate_effects(fx: Dictionary, owner: String) -> void:
+	if fx.has("settlement_limit") and float(fx["settlement_limit"]) < 0.0:
+		errors.append("%s: settlement_limit must be >= 0" % owner)
+	if fx.has("settlement_cost"):
+		var cost: Dictionary = fx["settlement_cost"]
+		for res in cost:
+			if not RESOURCES.has(res):
+				errors.append("%s: settlement_cost unknown resource %s" % [owner, res])
+			if float(cost[res]) < 0.0:
+				errors.append("%s: settlement_cost for %s must be >= 0" % [owner, res])
+	if fx.has("trade_bonus") and float(fx["trade_bonus"]) < 0.0:
+		errors.append("%s: trade_bonus must be >= 0" % owner)
 
 
 func _check_cycles() -> void:
