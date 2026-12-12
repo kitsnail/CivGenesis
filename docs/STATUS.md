@@ -7,9 +7,9 @@
 - **项目状态：** IN PROGRESS
 - **当前里程碑：** M2 青铜时代与城市
 - **当前阶段：** EXECUTE
-- **当前任务：** T10 试玩工具 M2 指标（尚未开始）
-- **下一步动作：** 派发实现者执行 `docs/plans/m2-bronze/T10-playtest-m2.md`
-- **最近一次核对：** 2026-12-12，main = `0a0c021`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=100 failed=0` + `ALL TESTS PASSED`；`bash scripts/smoke.sh` → `SMOKE PASSED`
+- **当前任务：** T11 全量验证（尚未开始）
+- **下一步动作：** 派发实现者执行 `docs/plans/m2-bronze/T11-verify.md`
+- **最近一次核对：** 2026-12-12，main = `e4f4d6b`（与 origin/main 一致），`git status` 干净；`bash scripts/test.sh` → `RESULT passed=102 failed=0` + `ALL TESTS PASSED`；试玩种子 1–10 → 40 records, 0 violations，Q1–Q9 全部 ✅
 
 ## 里程碑进度
 
@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|
 | M1 MVP | ✅（负责人） | ✅ 已验证 | ✅ 11/11 | — 由 M1.5 的工具补测 | — | ✅ 完成 |
 | M1.5 试玩工具与体验 | ✅ | ✅ 已验证 | ✅ 9/9 | 第 1 轮 Q5 未达标 → 第 2 轮全部达标 | 1/2 | ✅ 完成 |
-| M2 青铜时代与城市 | ✅ | ✅ 已验证 | 🔄 9/11 | ⬜ | 0/2 | 🔄 进行中 |
+| M2 青铜时代与城市 | ✅ | ✅ 已验证 | 🔄 10/11 | ⬜ | 0/2 | 🔄 进行中 |
 | M3 古典与中世纪 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M4 工业到信息时代 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
 | M5 发布 | ⬜ | ⬜ | ⬜ | ⬜ | 0/2 | ⬜ |
@@ -26,6 +26,7 @@
 
 | 时间 | 里程碑/任务 | 结果 | 提交 | 测试数 | 备注 |
 |---|---|---|---|---|---|
+| 2026-12-12 | M2 / T10 试玩工具 M2 指标 | ✅ 完成，审查通过 | 073a347（任务）/ 53739a7（合并）/ e4f4d6b（mark done） | 102 + 试玩 | 40 records 0 violations；Q1–Q9 全部 ✅ |
 | 2026-12-12 | M2 / T09 UI 多聚落/道路/伟人 | ✅ 完成，审查通过 | 2b2bd68（任务）/ 980e9fb（合并）/ 0a0c021（mark done） | 100 + 冒烟 | test_ui_panels 12/0；冒烟通过 |
 | 2026-12-12 | M2 / T08 机器人适配 | ✅ 完成，审查通过 | cb2974c（任务）/ f59116f（合并）/ a98089a（mark done） | 95 | test_bots 11/0；RandomBot 独立 RNG |
 | 2026-12-12 | M2 / T07 青铜胜利文案 | ✅ 完成，审查通过 | 954a6cb（任务）/ 63e82bb（合并）/ c71658d（mark done） | 90 | 胜利日志改为「青铜城市」；test_simulation 过滤实际 13 |
