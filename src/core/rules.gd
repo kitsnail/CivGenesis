@@ -84,6 +84,67 @@ static func count_buildings(g: Game, building_id: String) -> int:
 	return n
 
 
+## Cells occupied by buildings whose data field `road` is true.
+static func road_cells(g: Game) -> Dictionary:
+	var out := {}
+	for b in g.buildings:
+		if bool(g.data.buildings[b["id"]].get("road", false)):
+			out[Vector2i(int(b["x"]), int(b["y"]))] = true
+	return out
+
+
+## True if settlement centres a and b are connected by a road path.
+## The endpoints are passable; every intermediate cell must be a road.
+static func road_connected(g: Game, a: Vector2i, b: Vector2i) -> bool:
+	var roads := road_cells(g)
+	var visited := {a: true}
+	var queue: Array[Vector2i] = [a]
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		for n in g.map.neighbors(cell):
+			if n == b:
+				return true
+			if roads.has(n) and not visited.has(n):
+				visited[n] = true
+				queue.append(n)
+	return false
+
+
+static func connected_settlement_pairs(g: Game) -> int:
+	var n := 0
+	for i in g.settlements.size():
+		for j in range(i + 1, g.settlements.size()):
+			var a := Vector2i(int(g.settlements[i]["x"]), int(g.settlements[i]["y"]))
+			var b := Vector2i(int(g.settlements[j]["x"]), int(g.settlements[j]["y"]))
+			if road_connected(g, a, b):
+				n += 1
+	return n
+
+
+## Shortest in-bounds hex path from a to b, including both endpoints; [] if none.
+static func road_path(g: Game, a: Vector2i, b: Vector2i) -> Array[Vector2i]:
+	var prev := {a: a}
+	var queue: Array[Vector2i] = [a]
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		if cell == b:
+			break
+		for n in g.map.neighbors(cell):
+			if not prev.has(n):
+				prev[n] = cell
+				queue.append(n)
+	if not prev.has(b):
+		return []
+	var path: Array[Vector2i] = []
+	var cur := b
+	while cur != a:
+		path.append(cur)
+		cur = prev[cur]
+	path.append(a)
+	path.reverse()
+	return path
+
+
 ## Max workers that can be productive in a job (limited by terrain tiles or buildings,
 ## plus any job_capacity_bonus from techs/buildings).
 static func job_capacity(g: Game, job_id: String) -> int:
