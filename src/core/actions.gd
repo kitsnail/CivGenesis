@@ -54,3 +54,26 @@ static func build(g: Game, building_id: String, cell: Vector2i) -> String:
 	g.buildings.append({"id": building_id, "x": cell.x, "y": cell.y})
 	g.add_log("建成了%s。" % g.data.buildings[building_id]["name"])
 	return ""
+
+
+static func found_settlement(g: Game, cell: Vector2i) -> String:
+	if g.settlements.size() >= Rules.settlement_limit(g):
+		return "聚落数量已达上限"
+	if not g.map.in_bounds(cell) or not g.map.is_land(cell):
+		return "只能在陆地上建立聚落"
+	for existing in g.buildings:
+		if existing["x"] == cell.x and existing["y"] == cell.y:
+			return "该地块已有建筑"
+	for s in g.settlements:
+		var center := Vector2i(int(s["x"]), int(s["y"]))
+		if HexMath.distance(center, cell) != 4:
+			return "新聚落必须距已有聚落恰好 4 格"
+	var wood := Rules.sum_effect_entry(g, "settlement_cost", "wood")
+	var stone := Rules.sum_effect_entry(g, "settlement_cost", "stone")
+	if float(g.resources.get("wood", 0.0)) < wood or float(g.resources.get("stone", 0.0)) < stone:
+		return "资源不足"
+	g.resources["wood"] = float(g.resources["wood"]) - wood
+	g.resources["stone"] = float(g.resources["stone"]) - stone
+	g.settlements.append({"id": "settlement_%d" % g.settlements.size(), "x": cell.x, "y": cell.y})
+	g.add_log("建立了新的聚落。")
+	return ""
