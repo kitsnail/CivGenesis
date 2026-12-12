@@ -11,6 +11,7 @@ const FOOD_JOBS := ["farmer", "hunter", "fisher", "gatherer"]
 static func play_turn(g: Game) -> void:
 	_choose_research(g)
 	_balance_jobs(g)
+	_found_settlements(g)
 	_build(g)
 
 
@@ -55,8 +56,44 @@ static func _balance_jobs(g: Game) -> void:
 		Actions.assign_job(g, "gatherer", g.idle_workers())
 
 
+## Found one new settlement if the limit allows and a legal site exists.
+static func _found_settlements(g: Game) -> void:
+	if Rules.settlement_limit(g) <= g.settlements.size():
+		return
+	var seen := {}
+	for s in g.settlements:
+		var center := Vector2i(int(s["x"]), int(s["y"]))
+		for cell in g.map.cells_in_radius(center, 4):
+			if HexMath.distance(center, cell) != 4 or seen.has(cell):
+				continue
+			seen[cell] = true
+			if not g.map.is_land(cell):
+				continue
+			var blocked := false
+			for b in g.buildings:
+				if b["x"] == cell.x and b["y"] == cell.y:
+					blocked = true
+					break
+			if blocked:
+				continue
+			var ok := true
+			for other in g.settlements:
+				var other_center := Vector2i(int(other["x"]), int(other["y"]))
+				if HexMath.distance(other_center, cell) != 4:
+					ok = false
+					break
+			if not ok:
+				continue
+			if Actions.found_settlement(g, cell) == "":
+				return
+
+
+## Build one thing per turn. Roads between unconnected settlements come first.
 static func _build(g: Game) -> void:
-	var order := ["campfire", "farm", "farm", "hut", "brick_house", "granary", "pasture", "hunting_camp"]
+	if _build_road(g):
+		return
+	var order := ["campfire", "farm", "farm", "hut", "brick_house", "granary", "pasture", "hunting_camp",
+		"road", "market", "city", "bronze_workshop"]
 	for b in order:
 		if b in ["hut", "brick_house"] and g.population < Rules.housing(g) - 2:
 			continue
@@ -65,3 +102,19 @@ static func _build(g: Game) -> void:
 		for cell in Rules.territory_cells(g):
 			if Actions.build(g, b, cell) == "":
 				return
+
+
+## Lay one road cell on the shortest path of the first unconnected settlement pair.
+static func _build_road(g: Game) -> bool:
+	for i in g.settlements.size():
+		for j in range(i + 1, g.settlements.size()):
+			var a := Vector2i(int(g.settlements[i]["x"]), int(g.settlements[i]["y"]))
+			var b := Vector2i(int(g.settlements[j]["x"]), int(g.settlements[j]["y"]))
+			if Rules.road_connected(g, a, b):
+				continue
+			var path := Rules.road_path(g, a, b)
+			for cell in path:
+				if Actions.can_build(g, "road", cell) == "":
+					Actions.build(g, "road", cell)
+					return true
+	return false

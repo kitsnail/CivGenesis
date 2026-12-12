@@ -5,8 +5,9 @@ extends RefCounted
 
 const FOOD_JOBS := ["farmer", "hunter", "fisher", "gatherer"]
 const SPECIALISTS := ["woodcutter", "stonecutter", "elder"]
-const BUILD_ORDER := ["campfire", "hut", "hut", "brick_house", "farm", "granary"]
-const RESEARCH_ORDER := ["thatch_hut", "cooking", "weaving", "mud_brick", "agriculture", "pottery"]
+const BUILD_ORDER := ["campfire", "hut", "hut", "brick_house", "farm", "granary", "road", "market", "city"]
+const RESEARCH_ORDER := ["thatch_hut", "cooking", "weaving", "mud_brick", "agriculture", "pottery",
+	"settlement", "roads", "city", "trade", "great_people", "bronze_city"]
 
 
 func play_turn(g: Game) -> void:
