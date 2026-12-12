@@ -47,9 +47,11 @@ PLAN VERIFIED
 | T06 | [B3 日志面板背景](T06-log-panel-background.md) | T05 | 62 | ✅ 完成 | 213dd67 |
 | T07 | [B4 领地边界线](T07-territory-boundary.md) | T06 | 63 | ✅ 完成 | d21b931 |
 | T08 | [B8 下一个目标提示](T08-next-goal-hint.md) | T07 | 64 | ✅ 完成 | f717f62 |
-| T09 | [全量验证](T09-full-verification.md) | T08 | 64 + 冒烟 + 试玩 | ⬜ 待办 | |
+| T09 | [全量验证](T09-full-verification.md) | T08 | 64 + 冒烟 + 试玩 | ✅ 完成 | dd58d62 |
 
 状态取值：`⬜ 待办` / `🔄 进行中` / `✅ 完成` / `⛔ BLOCKED`。任务严格串行执行：上一个任务合并到 main 并全绿后，才开始下一个。
+
+> T09 实测：Q1–Q4、Q6–Q9 达标；Q5 未达标（`expand` 饥荒种子比例 0%，阈值 ≥50%）。T09 本身（运行验证并提交报告）已完成；M1.5 验收需按 AUTONOMOUS §4.5 进入 FIX-PLAN，不在本计划改阈值。
 
 「完成后测试数」是累计值，是一个强校验：数量不对说明漏写或多写了测试。
 
