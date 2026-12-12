@@ -59,3 +59,10 @@ func test_random_bot_is_deterministic_and_independent() -> void:
 		bb.play_turn(b)
 		Simulation.tick(b)
 	assert_eq(a.to_dict(), b.to_dict())
+
+
+func test_expand_bot_keeps_food_gap() -> void:
+	var g := Game.new_game(data, 1)
+	var bot := ExpandBot.new()
+	bot.play_turn(g)
+	assert_true(Rules.production_per_tick(g)["food"] < Rules.food_consumption(g))
