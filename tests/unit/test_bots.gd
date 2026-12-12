@@ -3,6 +3,24 @@ extends TestCase
 var data := GameData.load_from_dir("res://data")
 
 
+func _find_road_site(g: Game) -> Vector2i:
+	var home := Vector2i(int(g.settlements[0]["x"]), int(g.settlements[0]["y"]))
+	for y in g.map.height:
+		for x in g.map.width:
+			var cell := Vector2i(x, y)
+			if not g.map.is_land(cell) or HexMath.distance(home, cell) != 4:
+				continue
+			var path := Rules.road_path(g, home, cell)
+			var ok := true
+			for c in path:
+				if not ["plains", "grassland", "hills"].has(g.map.get_terrain(c)):
+					ok = false
+					break
+			if ok:
+				return cell
+	return Vector2i(-1, -1)
+
+
 func test_balanced_bot_wraps_auto_player() -> void:
 	var g := Game.new_game(data, 1)
 	var bot := BalancedBot.new()
@@ -66,3 +84,55 @@ func test_expand_bot_keeps_food_gap() -> void:
 	var bot := ExpandBot.new()
 	bot.play_turn(g)
 	assert_true(Rules.production_per_tick(g)["food"] < Rules.food_consumption(g))
+
+
+func test_auto_player_founds_settlement() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(["writing", "settlement"])
+	g.resources["wood"] = 30.0
+	g.resources["stone"] = 20.0
+	AutoPlayer.play_turn(g)
+	assert_eq(g.settlements.size(), 2)
+
+
+func test_auto_player_builds_road_between_settlements() -> void:
+	var g := Game.new_game(data, 2)
+	g.techs.assign(["writing", "settlement", "roads"])
+	g.resources["wood"] = 100.0
+	g.resources["stone"] = 100.0
+	var site := _find_road_site(g)
+	assert_true(site.x >= 0, "no suitable road site")
+	g.settlements.append({"id": "settlement_1", "x": site.x, "y": site.y})
+	for i in 10:
+		AutoPlayer.play_turn(g)
+		Simulation.tick(g)
+	assert_true(Rules.connected_settlement_pairs(g) >= 1)
+
+
+func test_expand_bot_research_order_includes_settlement() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(["writing", "quarrying", "bronze_working"])
+	var bot := ExpandBot.new()
+	bot.play_turn(g)
+	assert_eq(g.current_research, "settlement")
+
+
+func test_hoard_bot_research_order_includes_trade() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(["writing", "quarrying", "settlement", "bronze_working", "roads", "city"])
+	var bot := HoardBot.new()
+	bot.play_turn(g)
+	assert_eq(g.current_research, "trade")
+
+
+func test_random_bot_keeps_settlements_invariant() -> void:
+	var g := Game.new_game(data, 1)
+	var bot := RandomBot.new(1)
+	for i in 100:
+		bot.play_turn(g)
+		Simulation.tick(g)
+		assert_true(g.settlements.size() >= 1)
+		var seen := {}
+		for gp in g.great_people:
+			assert_true(not seen.has(gp))
+			seen[gp] = true
