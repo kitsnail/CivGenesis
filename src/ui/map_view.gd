@@ -1,6 +1,6 @@
 class_name MapView
 extends Node2D
-## Draws the hex map, territory, buildings and the selected cell.
+## Draws the hex map, territory, roads, buildings and the selected cell.
 ## Emits cell_clicked when the player left-clicks a map cell.
 ## Call redraw_map() after the game state changes.
 
@@ -12,6 +12,8 @@ const BUILDING_COLORS := {
 	"hunting_camp": Color(0.6, 0.35, 0.2), "granary": Color(0.95, 0.85, 0.5),
 	"farm": Color(0.95, 0.9, 0.3), "pasture": Color(0.75, 0.95, 0.55),
 	"brick_house": Color(0.8, 0.4, 0.3),
+	"bronze_workshop": Color(0.55, 0.45, 0.35), "city": Color(0.7, 0.7, 0.8),
+	"road": Color(0.25, 0.25, 0.25), "market": Color(0.9, 0.65, 0.3),
 }
 
 var game: Game
@@ -64,8 +66,11 @@ func _draw() -> void:
 			var pts := HexMath.corners(cell_center(c), HEX_SIZE + 0.5)
 			draw_colored_polygon(pts, _terrain_colors[map.tiles[y * map.width + x]])
 	_draw_territory()
+	_draw_roads()
 	var font := ThemeDB.fallback_font
 	for b in game.buildings:
+		if bool(game.data.buildings[b["id"]].get("road", false)):
+			continue
 		var center := cell_center(Vector2i(b["x"], b["y"]))
 		draw_circle(center, HEX_SIZE * 0.55, BUILDING_COLORS.get(b["id"], Color.WHITE))
 		var label: String = game.data.buildings[b["id"]]["name"].substr(0, 1)
@@ -96,8 +101,20 @@ func _draw_territory() -> void:
 				best_d = d
 				best_i = i
 		draw_line(pts[best_i], pts[(best_i + 1) % 6], Color(1, 1, 0.7, 0.85), 2.0)
-	var center := HexMath.corners(cell_center(game.territory_center), HEX_SIZE * 0.35)
-	draw_colored_polygon(center, Color(1, 0.9, 0.3, 0.9))
+	for s in game.settlements:
+		var center := cell_center(Vector2i(int(s["x"]), int(s["y"])))
+		draw_circle(center, HEX_SIZE * 0.35, Color(1, 0.9, 0.3, 0.9))
+
+
+func _draw_roads() -> void:
+	var roads := Rules.road_cells(game)
+	for c in roads:
+		var pts := HexMath.corners(cell_center(c), HEX_SIZE)
+		draw_colored_polygon(pts, Color(0.25, 0.25, 0.25, 0.85))
+	for c in roads:
+		for n in game.map.neighbors(c):
+			if roads.has(n):
+				draw_line(cell_center(c), cell_center(n), Color(0.15, 0.15, 0.15, 0.9), 2.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

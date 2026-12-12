@@ -1,6 +1,6 @@
 class_name TopBar
 extends PanelContainer
-## Year / era / population / resources, plus speed and save/load buttons.
+## Year / era / population / resources / settlements / trade, plus speed and save/load buttons.
 ## Controls are created once in _init(); refresh() only updates text (never rebuilds,
 ## so buttons are not freed while the player is clicking them).
 
@@ -46,10 +46,12 @@ func _init() -> void:
 func refresh(g: Game, speed: int) -> void:
 	var prod := Rules.production_per_tick(g)
 	var food_net := float(prod["food"]) - Rules.food_consumption(g)
-	_status.text = "%s · %s    人口 %d/%d    食物 %d (%+.1f)    木材 %d (%+.1f)    石料 %d (%+.1f)    知识 %+.1f/回合" % [
+	var trade := Rules.trade_income(g)
+	_status.text = "%s · %s    人口 %d/%d    食物 %d (%+.1f)    木材 %d (%+.1f)    石料 %d (%+.1f)    知识 %+.1f/回合    聚落 %d    贸易 +%.1f 食物/+%.1f 木材" % [
 		Game.format_year(g.year), g.era_data()["name"], g.population, Rules.housing(g),
 		int(g.resources["food"]), food_net, int(g.resources["wood"]), float(prod["wood"]),
 		int(g.resources["stone"]), float(prod["stone"]), float(prod["knowledge"]),
+		g.settlements.size(), float(trade["food"]), float(trade["wood"]),
 	]
 	goal_label.text = _next_goal(g)
 	for i in SPEEDS.size():
@@ -72,6 +74,8 @@ func _next_goal(g: Game) -> String:
 				best_remaining = remaining
 				best = t
 		return "下一步：研究「%s」（剩余 %d）" % [g.data.techs[best]["name"], int(best_remaining)]
+	if Rules.settlement_limit(g) > g.settlements.size():
+		return "下一步：建立聚落"
 	var buildable: Array[String] = []
 	for b in Rules.available_buildings(g):
 		for cell in Rules.territory_cells(g):

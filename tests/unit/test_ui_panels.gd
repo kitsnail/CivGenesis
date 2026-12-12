@@ -14,6 +14,15 @@ func test_top_bar_shows_year_and_population() -> void:
 	bar.free()
 
 
+func test_top_bar_shows_settlements_and_trade() -> void:
+	var g := Game.new_game(data, 1)
+	var bar := TopBar.new()
+	bar.refresh(g, 1)
+	assert_true(bar._status.text.contains("聚落 1"), bar._status.text)
+	assert_true(bar._status.text.contains("贸易"), bar._status.text)
+	bar.free()
+
+
 func test_jobs_panel_hides_locked_jobs() -> void:
 	var g := Game.new_game(data, 1)
 	var p := JobsPanel.new()
@@ -53,6 +62,18 @@ func test_tech_panel_states() -> void:
 	p.free()
 
 
+func test_settlements_panel_lists_and_button() -> void:
+	var g := Game.new_game(data, 1)
+	var p := SettlementsPanel.new()
+	p.refresh(g)
+	assert_true(p._list.text.contains("home"), p._list.text)
+	assert_true(p._button.disabled, "limit 1 with one settlement")
+	g.techs.assign(["writing", "settlement"])
+	p.refresh(g)
+	assert_true(not p._button.disabled, "settlement tech raises the limit to 2")
+	p.free()
+
+
 func test_main_log_panel_has_background() -> void:
 	var m := Main.new()
 	var panel := m._make_log_panel()
@@ -72,6 +93,7 @@ func test_main_log_panel_has_background() -> void:
 	m.jobs_panel.free()
 	m.build_panel.free()
 	m.tech_panel.free()
+	m.settlements_panel.free()
 	m.victory_dialog.free()
 	m.free()
 
@@ -92,6 +114,19 @@ func test_map_view_territory_boundary_edges() -> void:
 	view.free()
 
 
+func test_map_view_road_cells() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(["writing", "settlement", "roads"])
+	g.resources["wood"] = 10.0
+	g.resources["stone"] = 10.0
+	assert_eq(Actions.build(g, "road", g.territory_center), "")
+	assert_eq(Rules.road_cells(g).size(), 1)
+	var view := MapView.new()
+	view.setup(g)
+	assert_true(view.territory_boundary_edges().size() > 0)
+	view.free()
+
+
 func test_top_bar_shows_next_goal() -> void:
 	var g := Game.new_game(data, 1)
 	var bar := TopBar.new()
@@ -102,4 +137,30 @@ func test_top_bar_shows_next_goal() -> void:
 	g.research_progress["fire"] = 10.0
 	bar.refresh(g, 1)
 	assert_true(bar.goal_label.text.contains("完成「火」"))
+	bar.free()
+
+
+func test_top_bar_next_goal_settlement() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(data.tech_order)
+	var bar := TopBar.new()
+	bar.refresh(g, 1)
+	assert_true(bar.goal_label.text.contains("建立聚落"), bar.goal_label.text)
+	bar.free()
+
+
+func test_top_bar_next_goal_build_when_settlements_full() -> void:
+	var g := Game.new_game(data, 1)
+	g.techs.assign(data.tech_order)
+	var home := g.territory_center
+	g.settlements = [
+		{"id": "home", "x": home.x, "y": home.y},
+		{"id": "s1", "x": home.x + 4, "y": home.y},
+		{"id": "s2", "x": home.x + 8, "y": home.y},
+	]
+	g.resources["wood"] = 100.0
+	g.resources["stone"] = 100.0
+	var bar := TopBar.new()
+	bar.refresh(g, 1)
+	assert_true(bar.goal_label.text.contains("建造"), bar.goal_label.text)
 	bar.free()
