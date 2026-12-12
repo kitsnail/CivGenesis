@@ -147,7 +147,7 @@ static func _unlock_completed(g: Game) -> void:
 			g.add_log("【时代】文明进入了%s！" % g.data.eras[idx + 1]["name"])
 		if tech_id == g.data.victory_tech:
 			g.victory = true
-			g.add_log("【胜利】文字诞生，文明的曙光已经点亮！")
+			g.add_log("【胜利】青铜城市建成，文明迈入了新的时代！")
 
 
 static func _events(g: Game) -> void:
