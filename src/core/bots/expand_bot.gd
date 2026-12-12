@@ -1,7 +1,7 @@
 class_name ExpandBot
 extends RefCounted
-## Prioritises population and housing: a few specialists, food exactly covering
-## the population, then housing/farm buildings. Only calls Actions.*.
+## Prioritises population and housing: a few specialists, food covering 90% of
+## the population (a deliberate gap), then housing/farm buildings. Only calls Actions.*.
 
 const FOOD_JOBS := ["farmer", "hunter", "fisher", "gatherer"]
 const SPECIALISTS := ["woodcutter", "stonecutter", "elder"]
@@ -44,7 +44,7 @@ func _assign_jobs(g: Game) -> void:
 		var cap := Rules.job_capacity(g, j)
 		while int(g.jobs.get(j, 0)) < mini(specialist_want, cap) and g.idle_workers() > 0:
 			Actions.assign_job(g, j, 1)
-	var need_food := float(g.population) * 1.0
+	var need_food := float(g.population) * 0.9
 	var food := 0.0
 	for j in FOOD_JOBS:
 		if not available.has(j):
