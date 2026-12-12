@@ -17,6 +17,7 @@ var data: GameData
 var game: Game
 var speed := 1
 var build_mode := ""  # building id being placed, or ""
+var settlement_mode := false  # placing a new settlement
 var autoplay := false
 var screenshot_path := ""
 var fast_forward_ticks := 0
@@ -29,6 +30,7 @@ var top_bar := TopBar.new()
 var jobs_panel := JobsPanel.new()
 var build_panel := BuildPanel.new()
 var tech_panel := TechPanel.new()
+var settlements_panel := SettlementsPanel.new()
 var log_label := RichTextLabel.new()
 var info_label := Label.new()
 var victory_dialog := AcceptDialog.new()
@@ -64,6 +66,7 @@ func _ready() -> void:
 func start_game(g: Game) -> void:
 	game = g
 	build_mode = ""
+	settlement_mode = false
 	map_view.setup(game)
 	camera.position = map_view.cell_center(game.territory_center)
 	refresh_ui()
@@ -110,7 +113,7 @@ func _build_ui() -> void:
 	var tabs := TabContainer.new()
 	tabs.custom_minimum_size = Vector2(340, 0)
 	body.add_child(tabs)
-	for pair in [["人口", jobs_panel], ["建造", build_panel], ["科技", tech_panel]]:
+	for pair in [["人口", jobs_panel], ["建造", build_panel], ["科技", tech_panel], ["聚落", settlements_panel]]:
 		var scroll := ScrollContainer.new()
 		scroll.name = pair[0]
 		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -121,8 +124,9 @@ func _build_ui() -> void:
 	build_panel.setup(data)
 	tech_panel.setup(data)
 	jobs_panel.job_delta.connect(_on_job_delta)
-	build_panel.building_selected.connect(func(b): build_mode = b; refresh_ui())
+	build_panel.building_selected.connect(func(b): build_mode = b; settlement_mode = false; refresh_ui())
 	tech_panel.research_selected.connect(_on_research)
+	settlements_panel.found_requested.connect(func(): settlement_mode = true; build_mode = ""; refresh_ui())
 
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -138,8 +142,8 @@ func _build_ui() -> void:
 	log_label.scroll_following = true
 	right.add_child(_make_log_panel())
 
-	victory_dialog.title = "文明的曙光"
-	victory_dialog.dialog_text = "你的部落发明了文字，MVP 通关！"
+	victory_dialog.title = "青铜城市"
+	victory_dialog.dialog_text = "你的文明建成了青铜城市，M2 通关！"
 	add_child(victory_dialog)
 
 
@@ -168,6 +172,7 @@ func refresh_ui() -> void:
 	jobs_panel.refresh(game)
 	build_panel.refresh(game, build_mode)
 	tech_panel.refresh(game)
+	settlements_panel.refresh(game)
 	log_label.text = "\n".join(game.log_lines)
 
 
@@ -189,6 +194,13 @@ func _on_research(tech_id: String) -> void:
 
 
 func _on_cell_clicked(cell: Vector2i) -> void:
+	if settlement_mode:
+		var err := Actions.found_settlement(game, cell)
+		show_message(err if err != "" else "建立了新的聚落")
+		settlement_mode = false
+		refresh_ui()
+		map_view.redraw_map()
+		return
 	if build_mode != "":
 		var err := Actions.build(game, build_mode, cell)
 		show_message(err if err != "" else "建成了%s" % data.buildings[build_mode]["name"])
