@@ -17,6 +17,15 @@
 | B9 | 原始时代科技间隔过长：相邻科技解锁最大间隔 24–43 回合（阈值 Q3 ≤ 25） | 2026-12-12 原型实测，种子 1–10 | → M1.5 |
 | B10 | `expand` 在种子 1–10 上饥荒比例 0%，未达 Q5 ≥50% | `docs/playtests/m1.5-1.md` Q5 | → M1.5-fix1：`ExpandBot` 食物目标改为人口×0.9 |
 
+## M2 相关待办（→ M2）
+
+| # | 问题 | 证据 / 来源 | 建议 |
+|---|---|---|---|
+| B11 | 地图只画单领地与建筑圆点，无法表达多聚落与道路 | `src/ui/map_view.gd` 现有 `_draw_territory` 只用 `territory_center` | → M2：绘制每个聚落领地、聚落中心、道路格与连线 |
+| B12 | 新增 `settlements`/`great_people` 状态后，旧存档缺少字段 | `Game.to_dict`/`from_dict` 与 `SaveSystem` | → M2：`from_dict` 默认生成 `home` 聚落与空伟人列表，并测试往返 |
+| B13 | 现有机器人不支持建立聚落、铺路、集市/城市 | `AutoPlayer`、`src/core/bots/*` 只处理旧建筑与科技 | → M2：加入 `found_settlement`、`road`/`market`/`city` 指令 |
+| B14 | Q3 原型仅 24，阈值 25，余量 1 回合 | `/tmp` 原型 `playtest`（种子 1–10） | → M2：PLAYTEST 复核；超限时只调 JSON 花费/灵感，不改测试上下限 |
+
 ## 人工验收反馈
 
 （项目完成后，负责人按 T12 清单填写）
